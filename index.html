@@ -1,0 +1,2449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Contabilidad Cabello — Elena Cubero (Diciembre 2026)</title>
+  <style>
+    :root {
+      --bg: #f6f4f0;
+      --surface: #ffffff;
+      --surface-soft: #fbfaf8;
+      --border: #e5dfd5;
+      --border-strong: #d0c6b6;
+      --text: #1f2421;
+      --text-muted: #646a66;
+      --primary: #2d4739;
+      --primary-hover: #21362b;
+      --primary-light: #e8efe9;
+      --accent: #a66e38;
+      --accent-light: #f9efe4;
+      --danger: #b83b3b;
+      --danger-light: #fdecec;
+      --success: #226f54;
+      --success-light: #e6f4ee;
+      --info: #29597c;
+      --info-light: #e8f1f8;
+      --shadow: 0 2px 10px rgba(31, 36, 33, 0.06);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Header & Toolbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 18px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+    }
+    .topbar-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand-title {
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-title h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .brand-sub {
+      font-size: 0.78rem;
+      opacity: 0.85;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .save-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255,255,255,0.14);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 500;
+    }
+    .save-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #6ee7b7;
+      display: inline-block;
+    }
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      min-height: 36px;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-save { background: #3b7a57; color: #fff; border-color: rgba(255,255,255,0.2); }
+    .btn-save:hover { background: #2f6447; }
+    .btn-light { background: rgba(255,255,255,0.14); color: #fff; border-color: rgba(255,255,255,0.22); }
+    .btn-light:hover { background: rgba(255,255,255,0.24); }
+    .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
+    .btn-outline:hover { background: var(--surface-soft); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: #8c5a2b; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { background: #962d2d; }
+    .btn-sm { padding: 5px 9px; font-size: 0.78rem; min-height: 30px; }
+
+    /* Navigation Tabs */
+    .nav-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .nav-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      padding: 0 12px;
+      gap: 4px;
+    }
+    .nav-tab {
+      border: none;
+      background: transparent;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .nav-tab:hover { color: var(--primary); }
+    .nav-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1400px;
+      margin: 18px auto 80px;
+      padding: 0 16px;
+    }
+
+    /* Cards & Grids */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+      border-left: 4px solid var(--primary);
+    }
+    .kpi-card.accent { border-left-color: var(--accent); }
+    .kpi-card.success { border-left-color: var(--success); }
+    .kpi-card.info { border-left-color: var(--info); }
+    .kpi-card.danger { border-left-color: var(--danger); }
+    .kpi-label {
+      font-size: 0.77rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+    .kpi-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin: 4px 0 2px;
+      color: var(--text);
+    }
+    .kpi-sub {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-header h2 {
+      margin: 0;
+      font-size: 1.08rem;
+      color: var(--primary);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      background: var(--surface);
+    }
+    th {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+    td {
+      padding: 7px 9px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    tr:nth-child(even) td { background: var(--surface-soft); }
+    tr:hover td { background: #f1f5f2; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .center { text-align: center; }
+
+    /* Form Controls */
+    input[type="text"], input[type="number"], input[type="date"], select, textarea {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      font-size: 0.83rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+      min-height: 33px;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(45, 71, 57, 0.16);
+    }
+    .inline-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      background: var(--surface-soft);
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      margin-bottom: 14px;
+      align-items: end;
+    }
+    .field label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-success { background: var(--success-light); color: var(--success); }
+    .badge-warn { background: var(--accent-light); color: var(--accent); }
+    .badge-danger { background: var(--danger-light); color: var(--danger); }
+    .badge-info { background: var(--info-light); color: var(--info); }
+
+    /* Sub-pills */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .pill-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Two-column layout */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 20, 18, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      border-radius: 14px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.25);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .modal-head h3 { margin: 0; font-size: 1.05rem; color: var(--primary); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 72px;
+      right: 18px;
+      background: #1f2421;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.22);
+      z-index: 120;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Mobile bottom bar */
+    .mobile-dock {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border-strong);
+      padding: 6px 8px;
+      z-index: 45;
+      justify-content: space-around;
+      gap: 4px;
+    }
+    @media (max-width: 768px) {
+      .mobile-dock { display: flex; }
+      .topbar h1 { font-size: 1rem; }
+      .kpi-value { font-size: 1.22rem; }
+    }
+
+    /* Print Styles */
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      .topbar, .nav-bar, .mobile-dock, .no-print, .inline-form, .toolbar-actions, .pill-row {
+        display: none !important;
+      }
+      .container { margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
+      .card { box-shadow: none !important; border: 1px solid #ccc !important; break-inside: avoid; }
+      body.printing-modal .container { display: none !important; }
+      body.printing-modal .modal-backdrop {
+        position: static !important;
+        background: #fff !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+      body.printing-modal .modal-box {
+        box-shadow: none !important;
+        max-height: none !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+      body.printing-modal .modal-actions-hide { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-title">
+        <h1>Contabilidad Cabello — Elena Cubero</h1>
+        <div class="brand-sub">
+          <span>Libro Diciembre 2026 (19 Hojas Sincronizadas)</span>
+          <span class="save-pill"><span class="save-dot"></span> <span id="saveStatusText">Guardado listo</span></span>
+        </div>
+      </div>
+      <div class="toolbar-actions">
+        <button class="btn btn-save" onclick="saveAllData(true)">💾 Guardar</button>
+        <button class="btn btn-light" onclick="openCloudModal()">☁️ Nube / Dispositivos</button>
+        <button class="btn btn-light" onclick="openPrintCenter()">🖨️ Imprimir / PDF</button>
+        <button class="btn btn-light" onclick="exportBackupJSON()">📤 Respaldo</button>
+        <button class="btn btn-light" onclick="openResetModal()">↺ Reiniciar</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Navigation -->
+  <nav class="nav-bar">
+    <div class="nav-inner" id="mainNav">
+      <button class="nav-tab active" data-tab="resumen" onclick="switchTab('resumen')">🏠 Resumen (Cabello)</button>
+      <button class="nav-tab" data-tab="sinpe" onclick="switchTab('sinpe')">📲 Registros SINPE</button>
+      <button class="nav-tab" data-tab="ingresos" onclick="switchTab('ingresos')">⚖️ Control Ingresos (40/60)</button>
+      <button class="nav-tab" data-tab="pendientes" onclick="switchTab('pendientes')">📋 Pendientes (CxC)</button>
+      <button class="nav-tab" data-tab="abonos" onclick="switchTab('abonos')">🧾 Abonos + Facturas</button>
+      <button class="nav-tab" data-tab="inversion" onclick="switchTab('inversion')">📦 Inversión</button>
+      <button class="nav-tab" data-tab="ganancias" onclick="switchTab('ganancias')">💰 Ganancias</button>
+      <button class="nav-tab" data-tab="facturas" onclick="switchTab('facturas')">🗂️ Facturas (.1 / .2)</button>
+      <button class="nav-tab" data-tab="estados" onclick="switchTab('estados')">📊 Estados de Cuenta</button>
+      <button class="nav-tab" data-tab="rendimientos" onclick="switchTab('rendimientos')">📈 Rendimientos</button>
+      <button class="nav-tab" data-tab="catalogos" onclick="switchTab('catalogos')">🏷️ Catálogos (6 Marcas)</button>
+    </div>
+  </nav>
+
+  <!-- Main Workspace -->
+  <main class="container" id="appRoot"></main>
+
+  <!-- Mobile Bottom Quick Dock -->
+  <div class="mobile-dock">
+    <button class="btn btn-sm btn-outline" onclick="switchTab('resumen')">🏠 Resumen</button>
+    <button class="btn btn-sm btn-outline" onclick="switchTab('pendientes')">📋 Pendientes</button>
+    <button class="btn btn-sm btn-outline" onclick="switchTab('abonos')">🧾 Abonos</button>
+    <button class="btn btn-sm btn-save" onclick="saveAllData(true)">💾 Guardar</button>
+  </div>
+
+  <!-- Generic Modal -->
+  <div class="modal-backdrop" id="appModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box" id="appModalContent"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toastMsg"></div>
+
+  <script>
+    // =========================================================================
+    // 1. EXACT DATA FROM "Libro Contabilidad Cabello Diciembre 2026.xlsx"
+    // =========================================================================
+    const INITIAL_EXCEL_DATA = {"owner": "Elena Cubero", "period": "Diciembre 2026", "defaultInvPct": 0.4, "accounts": [{"number": "*0002455254", "name": "Cuenta Principal (pagos, sinpes, etc)", "type": "principal"}, {"number": "*0005301389", "name": "Ganancias (Ingresos)", "type": "ganancias"}, {"number": "*0005447888", "name": "Inversiones (Productos)", "type": "inversiones"}], "catalogs": {"JCV": [{"code": ".001", "name": "Color mask 250 ml café"}, {"code": ".002", "name": "Color mask 250 ml negro"}, {"code": ".003", "name": "Color mask 250 ml rojo vino"}, {"code": ".004", "name": "Máscara de color cobre"}, {"code": ".005", "name": "Acondicionador rehabilitador IVA csometics 500 ml"}, {"code": ".006", "name": "Shampoo rehabilitador IVA cosmetics 500 ml"}, {"code": ".007", "name": "Tinte bonmetique 50 ml"}, {"code": ".008", "name": "Shampoo mantenimiento 250 ml"}, {"code": ".009", "name": "Mascarilla 250 ml"}, {"code": ".010", "name": "Shampoo IVA cosmetics menta y romero 500 ml"}, {"code": ".011", "name": "Color mask 250 ml cenizo"}, {"code": ".012", "name": "Máscara de color - Viola Magenta"}, {"code": ".013", "name": "2 phase nutritivo - Acondicionador sin enjuague"}, {"code": ".014", "name": "Ampolla células madre rehabilitador"}, {"code": ".015", "name": "Acondicionador Restaurador 2 min 350 ml"}, {"code": ".016", "name": "Máscara Black Platinum 300 ml"}, {"code": ".017", "name": "Activador Rulos y Ondas 300 ml"}, {"code": ".018", "name": "Gotas térmicas 125 ml"}, {"code": ".019", "name": "Apple Therapy JCV"}, {"code": ".020", "name": "Gotas de seda 125 ml"}, {"code": ".021", "name": "Instant moustizer Just Sofistic 500ml"}, {"code": ".022", "name": "Máscara de color cenizo"}], "Alfaparf": [{"code": "PF016408", "name": "SDL Recon repar low shampoo 250 ml 2018"}, {"code": "PF016410", "name": "SDL Recon reparative mask 200 ml 2018"}, {"code": "PF016419", "name": "SDL Moist nutr leavein condit 200 ml 2018"}, {"code": "PF016447", "name": "SDL Diamont illum conditier 200 ml 2018"}, {"code": "PF016454", "name": "SDL Sublime cristalli liquid 15 ml 2018"}, {"code": "PF016415", "name": "SDL Moist nutr low shampoo 250 ml 2018 *"}, {"code": "PF016445", "name": "SDL Diamont ill low shampoo 250 ml 2018*"}, {"code": "PP027606", "name": "CF035319 Tapa holiday kit SDL Diam 2021*"}, {"code": "PP027607", "name": "CF035320 Tapa holiday kit SDL Moist 2021*"}, {"code": "PP027608", "name": "CF035321 Tapa holiday kit SDL Rec 2021*"}, {"code": "PP027610", "name": "CF035323 Banco holiday kit SDL 2021*"}, {"code": "PP027611", "name": "CF035439 Base holiday kit SDL Rec 2021*"}, {"code": "PP027612", "name": "CF035552 Banco holiday kit SDL 2021*"}, {"code": "PP027613", "name": "CF035554 Base holiday kit SDL Diam 2021*"}, {"code": "PP027614", "name": "CF035555 Base holiday kit SDL Moist 2021*"}, {"code": "PF016416", "name": "SDL Moisture Nut Low Shampoo 1000 ml 2018"}, {"code": "PF016418", "name": "SDL Moist Nutritive Mask 500 ml 2018"}, {"code": "PF016420", "name": "SDL Moist Nutr Leavein condit 1000 ml 2018"}, {"code": "PF016422", "name": "SDL Moist Nutr Detang Fluid 125 ml 2018"}, {"code": "PF016451", "name": "SDL Sublime Essential Oil 12x13 ml 2018*"}, {"code": "PF016456", "name": "Sublime Cristalli Liquid 50 ml 2018"}, {"code": "PF016417", "name": "SDL Moist Nutritive Mask 200 ml 2018"}, {"code": "PF020602", "name": "SDL Smooth Smoothing Low Shampoo 250 ml"}, {"code": "PF020604", "name": "SDL Smooth Smoothing Conditioner 200 ml"}, {"code": "PF020606", "name": "SDL Smooth Smoothing Mask 200 ml"}, {"code": "PF016449", "name": "SDL Diamond Iluminating Mask 200 ml 2018"}, {"code": "PF017776", "name": "SDL Sublime Cel Madre Beauty Gen 12x13 ml"}, {"code": "PF017778", "name": "SDL Sublime Cel Madre Molt Ristru 150 ml"}, {"code": "PF020610", "name": "SDL Curls Enhancing Low Shampoo 250 ml"}, {"code": "PF020614", "name": "SDL Curls Hydrating Co-Wash 200 ml"}, {"code": "PF020619", "name": "SDL Curls Defining Cream 125 ml"}, {"code": "PF020620", "name": "SDL Curls Reactivating Spray 125 ml"}, {"code": "PF023821", "name": "Ye Style Thermal Protector 250 ml"}, {"code": "PF023823", "name": "Ye Style Curls Creator 250 ml"}, {"code": "PF027290", "name": "Ye Repair Shampoo 500ml 2024"}, {"code": "PF027295", "name": "Ye Repair Mask 500ml 2024"}, {"code": "PF028291", "name": "Ye Nutritive Shampoo 500ml 2024"}, {"code": "PF028293", "name": "Ye Nutritive Mask 300ml 2024"}, {"code": "PF029437", "name": "Ye Curls Shampoo 500ml 2025"}, {"code": "PF029439", "name": "Ye Curls Mask 300ml 2025"}, {"code": "PF029442", "name": "Ye Curls Leave-IN Butter CR 500ml 2025"}, {"code": "PF030045", "name": "Ye Nutritive Oil 100ml 2026"}, {"code": "PF030468", "name": "Ye Hydra Care Hair & Body Oil 100ml"}], "Salerm": [{"code": "800", "name": "Mascarilla germen trigo 200 ml"}, {"code": "193", "name": "Hi repair mascarilla 250 ml"}, {"code": "5737", "name": "Salerm 21 bote 250 ml"}, {"code": "569", "name": "Pomegranate shampoo 1000 ml"}, {"code": "1155", "name": "Biokera F yelow champu 1000 ml"}, {"code": "1157", "name": "Biokera F yelow mascarilla 1000 ml"}, {"code": "182", "name": "Keratin shot champu 500 ml"}, {"code": "SV569", "name": "Tinte vizon n 5,69 75 ml"}, {"code": "31", "name": "Bol negro salon selección"}, {"code": "50", "name": "Paletina negra salon seleccion"}, {"code": "1126", "name": "Salon selección G higienizante"}, {"code": "SV003", "name": "Tinte vizon n 3 75 ml"}, {"code": "SV911", "name": "Tinte vizon n 9,11 75 ml"}, {"code": "SV811", "name": "Tinte vizon n 8,11 75 ml"}, {"code": "191LP", "name": "Peroxido crema aloe 1000 ml 10v"}, {"code": "197", "name": "Hi repair champu 1000 ml"}, {"code": "162", "name": "Hi repair mascarilla 1000 ml"}, {"code": "827", "name": "Toque de seda 70 ml"}, {"code": "3004", "name": "Biokera CH espe. Caida 300"}, {"code": "3006", "name": "Biokera trat inten caida 6x10"}, {"code": "3007", "name": "Biokera spray voluminiz 300 ml"}, {"code": "3048", "name": "Biokera fresh green champu 300"}, {"code": "3049", "name": "Biokera fresh green champu 4L"}, {"code": "3050", "name": "Biokera fresh green balsam 300"}, {"code": "3051", "name": "Biokera fresh green balsam 4L"}, {"code": "571G", "name": "Poomegranate shampoo 10 ltrs"}, {"code": "570G", "name": "Poomegranate balsam 10 ltrs"}, {"code": "2047", "name": "Pro line Ice Gel 200 ml"}, {"code": "CursosCR15", "name": "Seminario balayage 28/11"}, {"code": "850", "name": "Absolut 3.0 Crema Protector 190"}, {"code": "SV1011", "name": "Tinte Vison n 10,11 75 ml"}, {"code": "5734", "name": "Salerm 21 Shampoo 300 ml"}, {"code": "1723", "name": "Biokera Grapeology 60 ml V"}, {"code": "1720", "name": "Biokera Arganology 60 ml V"}, {"code": "5670", "name": "Biokera Expositor Sobremesa"}, {"code": "5719", "name": "Neceser Biokera Negro"}, {"code": "110v", "name": "Cargador Power Bank SL21 110v"}, {"code": "1007", "name": "Biokera Fresh Green Expositor"}, {"code": "SV50", "name": "Tinte Vison n 5,0 75 ml"}, {"code": "SV60", "name": "Tinte Vison n 6,0 75 ml"}, {"code": "SV051", "name": "Tinte Vison n 5,1 75 ml"}, {"code": "SV611", "name": "Tinte Vison n 6,11 75 ml"}, {"code": "SV711", "name": "Tinte Vison n 7,11 75 ml"}, {"code": "SV065", "name": "Tinte Vison n 6,5 75 ml"}, {"code": "SV699", "name": "Tinte Vison n 6,99 75 ml"}, {"code": "172PL", "name": "Peróxido Crema Aloe 1000 ml 20v"}, {"code": "401", "name": "Balsamo Proteínico 250 ml"}, {"code": "183", "name": "Citric Balance Champu 250 ml"}, {"code": "177", "name": "Citric Balance Mascarilla 250 ml"}, {"code": "176", "name": "Citric Balance Bitrat 250 ml"}, {"code": "5745", "name": "Salerm 21 Biphase 190 ml"}, {"code": "574", "name": "Champu Proteínas 250 ml"}, {"code": "67", "name": "Locion Mega Acon Est 12 u x 5 ml"}, {"code": "3008", "name": "Biokera Especi Caspa 300 ml"}, {"code": "795", "name": "Deep Impact Plus 1000 ml tarro"}, {"code": "195", "name": "Keratin Shot Finish 100 ml"}], "Infinity": [{"code": "A001", "name": "Shampoo Infinity 500 ml"}, {"code": "A002", "name": "Máscara Infinity 500 ml"}, {"code": "A003", "name": "Gotas de Aceite de Argaan"}, {"code": "A004", "name": "Keratina 500 ml"}, {"code": "A005", "name": "Champú limpieza profunda"}, {"code": "A006", "name": "Mascarilla acondicionadora"}, {"code": "A007", "name": "Champú con keratina"}], "Corporación Doez": [{"code": "CD001", "name": "Collagen Nanoplasty by Beyond 1L"}, {"code": "CD002", "name": "Hidrating Power Gold 2x50 ml"}, {"code": "CD003", "name": "Gotas de Argan 60 ml"}], "PECOSA": [{"code": "691700", "name": "Champu Gel Linea Nacar/Germen de Trigo 1000 ml"}, {"code": "690752", "name": "Mascara Capilar Keratina"}, {"code": "690759", "name": "Mascarilla Cap Germen Trigo"}, {"code": "627006", "name": "Shampoo Totale"}, {"code": "627122", "name": "Silk System Shine"}, {"code": "627065", "name": "Ampolleta Ristruttura AI Semedill"}, {"code": "700001", "name": "Cep Maderas Ticas-12x16"}]}, "sinpe": [{"date": "2026-01-01", "amount": 0.0, "receipt": "Apertura Mes de Diciembre 2026", "client": "Mes contable", "note": "Apertura"}, {"date": "2026-11-27", "amount": 14000.0, "receipt": "Comprobante 853997 Banco Popular", "client": "Francini Molina", "note": ""}, {"date": "2026-12-01", "amount": 30000.0, "receipt": "Comprobante 434853 Banco Popular", "client": "Indira Kayen", "note": ""}, {"date": "2026-12-04", "amount": 40000.0, "receipt": "comprobante FT26338PBMMP, Banco Popular", "client": "Runny Peralta", "note": ""}, {"date": "2026-12-04", "amount": 21500.0, "receipt": "comprobante 610410, Banco Nacional", "client": "Marianela Espinoza", "note": ""}, {"date": "2026-12-06", "amount": 25000.0, "receipt": "SINPE Banco Popular, comprobante 839775", "client": "Nancy Peralta", "note": ""}], "ingresos": [{"date": "2026-12-01", "amount": 0.0, "invPct": 0.4, "invCash": 0.0, "note": "Apertura"}, {"date": "2026-11-27", "amount": 14000.0, "invPct": 0.4, "invCash": 0.0, "note": ""}, {"date": "2026-12-01", "amount": 30000.0, "invPct": 0.4, "invCash": 0.0, "note": ""}, {"date": "2026-12-04", "amount": 40000.0, "invPct": 0.4, "invCash": 0.0, "note": ""}, {"date": "2026-12-04", "amount": 21500.0, "invPct": 0.4, "invCash": 0.0, "note": ""}, {"date": "2026-12-06", "amount": 25000.0, "invPct": 0.4, "invCash": 0.0, "note": ""}], "pendientes": [{"client": "Francini Molina", "date": "2026-11-26", "amount": 14000.0, "concept": "Ampollas Apple Therapy JCV"}, {"client": "Nancy Peralta", "date": "2026-11-26", "amount": 25000.0, "concept": "Gotas térmicas JCV"}, {"client": "Indira Kayen", "date": "2026-11-26", "amount": 55000.0, "concept": "Instant moustizer Juzt de JCV"}, {"client": "Karla Mena", "date": "2026-11-26", "amount": 25000.0, "concept": "Máscara de color cenizo JCV"}, {"client": "Francini Molina", "date": "2026-11-27", "amount": -14000.0, "concept": "Ampollas Apple Therapy JCV"}, {"client": "Indira Kayen", "date": "2026-12-01", "amount": -30000.0, "concept": "Instant moustizer Juzt de JCV"}, {"client": "Runny Peralta", "date": "2026-12-02", "amount": 20000.0, "concept": "Venta de Curls Creator de Alfaparf"}, {"client": "Runny Peralta", "date": "2026-12-02", "amount": 22000.0, "concept": "Venta de thermal Portector de Alfaparf"}, {"client": "Runny Peralta", "date": "2026-12-02", "amount": 37500.0, "concept": "Venta de Ye Curls Leave-IN Butter"}, {"client": "Runny Peralta", "date": "2026-12-04", "amount": -40000.0, "concept": "Abono de productos Runny Peralta"}, {"client": "Marianela Espinoza", "date": "2026-12-04", "amount": 12000.0, "concept": "Venta de shampoo Germen de Trigo Pecosa"}, {"client": "Marianela Espinoza", "date": "2026-12-04", "amount": -21500.0, "concept": "Pago de mascarilla y shampoo de Germen de Trigo Pecosa"}, {"client": "Karen Jefa de Darío BN", "date": "2026-12-05", "amount": 9500.0, "concept": "Venta de mascarilla de Keratina Pecosa"}, {"client": "Nancy Peralta", "date": "2026-12-06", "amount": -25000.0, "concept": "Cancela Gotas Térmicas JCV"}], "inversion": [{"date": "2026-12-01", "sinpe": 0.0, "cash": 0.0, "concept": "Apertura mes de Diciembre 2026", "note": "Apertura"}], "ganancias": [{"date": "2026-01-01", "sinpe": 0.0, "cash": 0.0, "concept": "Apertura mes de Diciembre 2026", "note": "Apertura"}], "abonos": [{"client": "Francini Molina", "date": "2026-11-27", "amount": 14000.0, "invoiceRef": "FAC8789 (JCV)", "concept": "Cancela factura JCV Ampollas Apple Therapy"}, {"client": "Indira Kayen", "date": "2026-12-01", "amount": 30000.0, "invoiceRef": "FAC8789 (JCV)", "concept": "Abono factura JCV Instant moustizer JCV"}, {"client": "Runny Peralta", "date": "2026-12-04", "amount": 40000.0, "invoiceRef": "1621241106 (Alfaparf)", "concept": "Abono factura Alfaparf"}, {"client": "Marianela Espinoza", "date": "2026-12-04", "amount": 21500.0, "invoiceRef": "41833 (PECOSA)", "concept": "Cancela factura PECOSA Shampoo y Mascarilla Germen de Trigo"}, {"client": "Nancy Peralta", "date": "2026-12-06", "amount": 25000.0, "invoiceRef": "FAC8789 (JCV)", "concept": "Cancela gotas térmicas JCV"}], "invoices": {"ALF": {"buy": {"id": "1621241106", "brand": "Alfaparf", "supplier": "Alvaro", "date": "2026-11-25", "taxRate": 0.13, "globalDiscount": 0, "obs": "Se cancela factura Alfaparf a proveedor por ¢130600 colones, referencia Banco Popular 633017015401, tarjeta 3337, autorización 499853, del 26/11/2026 al ser 11:31 horas. Es todo.", "items": [{"code": "PF023821", "name": "Ye Style Thermal Protector 250 ml", "qty": 1.0, "rate": 11061.95, "discount": 0.0}, {"code": "PF023823", "name": "Ye Style Curls Creator 250 ml", "qty": 1.0, "rate": 10176.99, "discount": 0.0}, {"code": "PF027290", "name": "Ye Repair Shampoo 500ml 2024", "qty": 1.0, "rate": 14159.29, "discount": 0.0}, {"code": "PF027295", "name": "Ye Repair Mask 500ml 2024", "qty": 1.0, "rate": 19469.03, "discount": 0.0}, {"code": "PF028291", "name": "Ye Nutritive Shampoo 500ml 2024", "qty": 3.0, "rate": 14159.29, "discount": 0.0}, {"code": "PF028293", "name": "Ye Nutritive Mask 300ml 2024", "qty": 3.0, "rate": 14159.99, "discount": 0.0}, {"code": "PF029437", "name": "Ye Curls Shampoo 500ml 2025", "qty": 1.0, "rate": 14159.99, "discount": 0.0}, {"code": "PF029439", "name": "Ye Curls Mask 300ml 2025", "qty": 1.0, "rate": 14159.99, "discount": 0.0}, {"code": "PF029442", "name": "Ye Curls Leave-IN Butter CR 500ml 2025", "qty": 1.0, "rate": 18584.07, "discount": 0.0}, {"code": "PF030045", "name": "Ye Nutritive Oil 100ml 2026", "qty": 1.0, "rate": 14159.99, "discount": 0.0}, {"code": "PF030468", "name": "Ye Hydra Care Hair & Body Oil 100ml", "qty": 2.0, "rate": 14159.99, "discount": 0.0}]}, "sell": [{"code": "PF023821", "name": "Ye Style Thermal Protector 250 ml", "qty": 1.0, "client": "Runny Peralta", "date": "2026-12-02", "rate": 22000.0, "abono": 20000.0, "invoiceRef": "1621241106 (Alfaparf)"}, {"code": "PF023823", "name": "Ye Style Curls Creator 250 ml", "qty": 1.0, "client": "Runny Peralta", "date": "2026-12-02", "rate": 20000.0, "abono": 20000.0, "invoiceRef": "1621241106 (Alfaparf)"}, {"code": "PF027290", "name": "Ye Repair Shampoo 500ml 2024", "qty": 1.0, "client": "", "date": "", "rate": 27500.0, "abono": 0.0, "invoiceRef": "1621241106 (Alfaparf)"}, {"code": "PF027295", "name": "Ye Repair Mask 500ml 2024", "qty": 1.0, "client": "", "date": "", "rate": 35700.0, "abono": 0.0, "invoiceRef": "1621241106 (Alfaparf)"}, {"code": "PF028291", "name": "Ye Nutritive Shampoo 500ml 2024", "qty": 1.0, "client": "", "date": "", "rate": 27500.0, "abono": 0.0, "invoiceRef": "1621241106 (Alfaparf)"}, {"code": "PF028291", "name": "Ye Nutritive Shampoo 500ml 2024", "qty": 1.0, "client": "", "date": "", "rate": 27500.0, "abono": 0.0, "invoiceRef": "1621241106 (Alfaparf)"}, {"code": "PF028291", "name": "Ye Nutritive Shampoo 500ml 2024", "qty": 1.0, "client": "", "date": "", "rate": 27500.0, "abono": 0.0, "invoiceRef": "1621241106 (Alfaparf)"}, {"code": "PF028293", "name": "Ye Nutritive Mask 300ml 2024", "qty": 1.0, "client": "", "date": "", "rate": 25500.0, "abono": 0.0, "invoiceRef": "1621241106 (Alfaparf)"}, {"code": "PF028293", "name": "Ye Nutritive Mask 300ml 2024", "qty": 1.0, "client": "", "date": "", "rate": 25500.0, "abono": 0.0, "invoiceRef": "1621241106 (Alfaparf)"}, {"code": "PF028293", "name": "Ye Nutritive Mask 300ml 2024", "qty": 1.0, "client": "", "date": "", "rate": 25500.0, "abono": 0.0, "invoiceRef": "1621241106 (Alfaparf)"}, {"code": "PF029437", "name": "Ye Curls Shampoo 500ml 2025", "qty": 1.0, "client": "", "date": "", "rate": 27500.0, "abono": 0.0, "invoiceRef": "1621241106 (Alfaparf)"}, {"code": "PF029439", "name": "Ye Curls Mask 300ml 2025", "qty": 1.0, "client": "", "date": "", "rate": 25500.0, "abono": 0.0, "invoiceRef": "1621241106 (Alfaparf)"}, {"code": "PF029442", "name": "Ye Curls Leave-IN Butter CR 500ml 2025", "qty": 1.0, "client": "Runny Peralta", "date": "2026-12-02", "rate": 35700.0, "abono": 0.0, "invoiceRef": "1621241106 (Alfaparf)"}, {"code": "PF030045", "name": "Ye Nutritive Oil 100ml 2026", "qty": 1.0, "client": "", "date": "", "rate": 27200.0, "abono": 0.0, "invoiceRef": "1621241106 (Alfaparf)"}, {"code": "PF030468", "name": "Ye Hydra Care Hair & Body Oil 100ml", "qty": 1.0, "client": "", "date": "", "rate": 27200.0, "abono": 0.0, "invoiceRef": "1621241106 (Alfaparf)"}, {"code": "PF030468", "name": "Ye Hydra Care Hair & Body Oil 100ml", "qty": 1.0, "client": "", "date": "", "rate": 27200.0, "abono": 0.0, "invoiceRef": "1621241106 (Alfaparf)"}]}, "JCV": {"buy": {"id": "FAC8789", "brand": "JCV", "supplier": "Rebeca Rivera", "date": "2026-11-21", "taxRate": 0.0, "globalDiscount": 0, "obs": "Se cancela factura JCV IVA Cosmetics a proveedor por ¢100975 colones, referencia Banco Popular 632902000492 tarjeta 3337, autorización 655903, del 24/11/2026 al ser 20:06 horas. Es todo.", "items": [{"code": ".018", "name": "Gotas térmicas 125 ml", "qty": 2.0, "rate": 16300.0, "discount": 8150.0}, {"code": ".019", "name": "Apple Therapy JCV", "qty": 1.0, "rate": 37800.0, "discount": 9450.0}, {"code": ".020", "name": "Gotas de seda 125 ml", "qty": 1.0, "rate": 14900.0, "discount": 3725.0}, {"code": ".021", "name": "Instant moustizer Just Sofistic 500ml", "qty": 1.0, "rate": 24000.0, "discount": 0.0}, {"code": ".022", "name": "Máscara de color cenizo", "qty": 1.0, "rate": 13000.0, "discount": 0.0}]}, "sell": [{"code": ".018", "name": "Gotas térmicas 125 ml", "qty": 1.0, "client": "Nancy Camareno", "date": "2026-11-26", "rate": 25000.0, "abono": 0.0, "invoiceRef": "FAC8789 (JCV)"}, {"code": ".018", "name": "Gotas térmicas 125 ml", "qty": 1.0, "client": "Salon", "date": "", "rate": 0.0, "abono": 0.0, "invoiceRef": "FAC8789 (JCV)"}, {"code": ".019", "name": "Apple Therapy JCV", "qty": 1.0, "client": "Francinny Molina", "date": "2025-11-26", "rate": 14000.0, "abono": 14000.0, "invoiceRef": "FAC8789 (JCV)"}, {"code": ".020", "name": "Gotas de seda 125 ml", "qty": 1.0, "client": "Salon", "date": "", "rate": 0.0, "abono": 0.0, "invoiceRef": "FAC8789 (JCV)"}, {"code": ".021", "name": "Instant moustizer Just Sofistic 500ml", "qty": 1.0, "client": "Indira Kayen", "date": "2026-11-26", "rate": 55000.0, "abono": 30000.0, "invoiceRef": "FAC8789 (JCV)"}, {"code": ".022", "name": "Máscara de color cenizo", "qty": 1.0, "client": "Karla Mena", "date": "2026-11-26", "rate": 25000.0, "abono": 0.0, "invoiceRef": "FAC8789 (JCV)"}]}, "PECOSA": {"buy": {"id": "41833", "brand": "PECOSA", "supplier": "Ericka Wong", "date": "2026-11-29", "taxRate": 0.13, "globalDiscount": 0, "obs": "Se cancela factura PECOSA a proveedor por ¢115231,14 colones, referencia Banco Popular 633123012017 tarjeta 3337, autorización 875303, del 27/11/2026 al ser 17:08 horas. Es todo.", "items": [{"code": "691700", "name": "Champu Gel Linea Nacar/Germen de Trigo 1000 ml", "qty": 2.0, "rate": 5505.53, "discount": 0.0}, {"code": "690752", "name": "Mascara Capilar Keratina", "qty": 2.0, "rate": 4111.72, "discount": 0.0}, {"code": "690759", "name": "Mascarilla Cap Germen Trigo", "qty": 2.0, "rate": 4111.72, "discount": 0.0}, {"code": "627006", "name": "Shampoo Totale", "qty": 6.0, "rate": 4192.56, "discount": 0.0}, {"code": "627122", "name": "Silk System Shine", "qty": 3.0, "rate": 4033.98, "discount": 0.0}, {"code": "627065", "name": "Ampolleta Ristruttura AI Semedill", "qty": 1.0, "rate": 12116.82, "discount": 0.0}, {"code": "700001", "name": "Cep Maderas Ticas-12x16", "qty": 1.0, "rate": 30.0, "discount": 0.0}]}, "sell": [{"code": "691700", "name": "Champu Gel Linea Nacar/Germen de Trigo 1000 ml", "qty": 1.0, "client": "Marianela Espinoza", "date": "2026-12-04", "rate": 12000.0, "abono": 12000.0, "invoiceRef": "41833 (PECOSA)"}, {"code": "691700", "name": "Champu Gel Linea Nacar/Germen de Trigo 1000 ml", "qty": 1.0, "client": "", "date": "", "rate": 12000.0, "abono": 0.0, "invoiceRef": "41833 (PECOSA)"}, {"code": "690752", "name": "Mascara Capilar Keratina", "qty": 1.0, "client": "", "date": "", "rate": 9500.0, "abono": 0.0, "invoiceRef": "41833 (PECOSA)"}, {"code": "690752", "name": "Mascara Capilar Keratina", "qty": 1.0, "client": "Karen Jefa Darío BN", "date": "2026-12-05", "rate": 9500.0, "abono": 0.0, "invoiceRef": "41833 (PECOSA)"}, {"code": "690759", "name": "Mascarilla Cap Germen Trigo", "qty": 1.0, "client": "Mireya Ramírez OIJ", "date": "", "rate": 9500.0, "abono": 0.0, "invoiceRef": "41833 (PECOSA)"}, {"code": "690759", "name": "Mascarilla Cap Germen Trigo", "qty": 1.0, "client": "Marianela Espinoza", "date": "2026-12-04", "rate": 9500.0, "abono": 9500.0, "invoiceRef": "41833 (PECOSA)"}, {"code": "627006", "name": "Shampoo Totale", "qty": 1.0, "client": "", "date": "", "rate": 16500.0, "abono": 0.0, "invoiceRef": "41833 (PECOSA)"}, {"code": "627006", "name": "Shampoo Totale", "qty": 1.0, "client": "", "date": "", "rate": 16500.0, "abono": 0.0, "invoiceRef": "41833 (PECOSA)"}, {"code": "627006", "name": "Shampoo Totale", "qty": 1.0, "client": "", "date": "", "rate": 16500.0, "abono": 0.0, "invoiceRef": "41833 (PECOSA)"}, {"code": "627006", "name": "Shampoo Totale", "qty": 1.0, "client": "", "date": "", "rate": 16500.0, "abono": 0.0, "invoiceRef": "41833 (PECOSA)"}, {"code": "627006", "name": "Shampoo Totale", "qty": 1.0, "client": "", "date": "", "rate": 16500.0, "abono": 0.0, "invoiceRef": "41833 (PECOSA)"}, {"code": "627006", "name": "Shampoo Totale", "qty": 1.0, "client": "", "date": "", "rate": 16500.0, "abono": 0.0, "invoiceRef": "41833 (PECOSA)"}, {"code": "627122", "name": "Silk System Shine", "qty": 1.0, "client": "", "date": "", "rate": 14500.0, "abono": 0.0, "invoiceRef": "41833 (PECOSA)"}, {"code": "627122", "name": "Silk System Shine", "qty": 1.0, "client": "", "date": "", "rate": 14500.0, "abono": 0.0, "invoiceRef": "41833 (PECOSA)"}, {"code": "627122", "name": "Silk System Shine", "qty": 1.0, "client": "", "date": "", "rate": 14500.0, "abono": 0.0, "invoiceRef": "41833 (PECOSA)"}, {"code": "627065", "name": "Ampolleta Ristruttura AI Semedill", "qty": 1.0, "client": "Salon", "date": "2026-12-03", "rate": 0.0, "abono": 0.0, "invoiceRef": "41833 (PECOSA)"}, {"code": "700001", "name": "Cep Maderas Ticas-12x16", "qty": 1.0, "client": "", "date": "", "rate": 0.0, "abono": 0.0, "invoiceRef": "41833 (PECOSA)"}]}}};
+
+    const STORAGE_KEY = "cabello_elena_dic2026_v3";
+    const BACKUP_SNAPSHOT_KEY = "cabello_elena_dic2026_pre_reset";
+    const CLOUD_CFG_KEY = "cabello_elena_cloud_cfg";
+
+    let state = null;
+    let currentTab = "resumen";
+    let selectedInvoiceKey = "ALF";
+    let selectedInvoiceSub = "buy"; // 'buy' (.1) or 'sell' (.2)
+    let selectedCatalogBrand = "JCV";
+    let selectedStatementMode = "general"; // 'general' | 'cliente' | 'factura'
+    let selectedStatementClient = "";
+    let selectedStatementInvoice = "ALF";
+    let cloudPollTimer = null;
+
+    function clone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function fmtCRC(n) {
+      const val = Number(n) || 0;
+      return "₡" + val.toLocaleString("es-CR", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    }
+
+    function esc(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toastMsg");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
+    }
+
+    // =========================================================================
+    // 2. MULTI-LAYER PERSISTENCE + OPTIONAL LIVE CLOUD SYNC (GITHUB PAGES READY)
+    // =========================================================================
+    function openIDB() {
+      return new Promise((resolve) => {
+        if (!window.indexedDB) return resolve(null);
+        try {
+          const req = indexedDB.open("ContabilidadCabelloDB", 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains("store")) db.createObjectStore("store");
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        } catch (e) {
+          resolve(null);
+        }
+      });
+    }
+
+    async function saveToIDB(key, val) {
+      const db = await openIDB();
+      if (!db) return;
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction("store", "readwrite");
+          tx.objectStore("store").put(val, key);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        } catch (e) {
+          resolve(false);
+        }
+      });
+    }
+
+    async function loadFromIDB(key) {
+      const db = await openIDB();
+      if (!db) return null;
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction("store", "readonly");
+          const req = tx.objectStore("store").get(key);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        } catch (e) {
+          resolve(null);
+        }
+      });
+    }
+
+    function loadInitialStateSync() {
+      // 1. Check URL hash state (#data=...) for cross-device link sharing
+      try {
+        if (location.hash && location.hash.startsWith("#state=")) {
+          const decoded = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(7)))));
+          if (decoded && decoded.catalogs && decoded.invoices) {
+            state = decoded;
+            updateSaveIndicator("Cargado desde enlace compartido");
+            return;
+          }
+        }
+      } catch (e) {}
+
+      // 2. Check localStorage
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.catalogs && parsed.invoices) {
+            state = parsed;
+            updateSaveIndicator("Guardado local activo");
+            return;
+          }
+        }
+      } catch (e) {}
+
+      // 3. Check sessionStorage or window.name
+      try {
+        const sRaw = sessionStorage.getItem(STORAGE_KEY);
+        if (sRaw) {
+          state = JSON.parse(sRaw);
+          updateSaveIndicator("Recuperado de sesión");
+          return;
+        }
+        if (window.name && window.name.startsWith("CABELLO_STATE:")) {
+          state = JSON.parse(window.name.slice(14));
+          updateSaveIndicator("Recuperado de ventana");
+          return;
+        }
+      } catch (e) {}
+
+      // 4. Default to exact Excel data
+      state = clone(INITIAL_EXCEL_DATA);
+      state._updatedAt = Date.now();
+      updateSaveIndicator("Datos Excel Diciembre 2026");
+    }
+
+    async function hydrateFromAsyncStores() {
+      // Check IndexedDB if localStorage was empty
+      try {
+        if (!localStorage.getItem(STORAGE_KEY)) {
+          const idbData = await loadFromIDB(STORAGE_KEY);
+          if (idbData && idbData.catalogs) {
+            state = idbData;
+            renderCurrentView();
+            updateSaveIndicator("Recuperado de IndexedDB");
+          }
+        }
+      } catch (e) {}
+
+      // Check live remote cloud sync if configured
+      await pullFromCloud(true);
+    }
+
+    function updateSaveIndicator(text) {
+      const el = document.getElementById("saveStatusText");
+      if (el) el.textContent = text;
+    }
+
+    async function saveAllData(notify = false) {
+      state._updatedAt = Date.now();
+      const serialized = JSON.stringify(state);
+      try { localStorage.setItem(STORAGE_KEY, serialized); } catch (e) {}
+      try { sessionStorage.setItem(STORAGE_KEY, serialized); } catch (e) {}
+      try { window.name = "CABELLO_STATE:" + serialized; } catch (e) {}
+      saveToIDB(STORAGE_KEY, state);
+
+      const nowStr = new Date().toLocaleTimeString("es-CR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      updateSaveIndicator("Guardado " + nowStr);
+      if (notify) showToast("✅ Todos los cambios han sido guardados (" + nowStr + ")");
+
+      // Push to cloud if enabled
+      pushToCloud();
+    }
+
+    function getCloudConfig() {
+      try {
+        return JSON.parse(localStorage.getItem(CLOUD_CFG_KEY) || "null");
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function pushToCloud() {
+      const cfg = getCloudConfig();
+      if (!cfg || !cfg.url) return;
+      try {
+        const res = await fetch(cfg.url, {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            ...(cfg.token ? { "Authorization": "Bearer " + cfg.token } : {})
+          },
+          body: JSON.stringify(state)
+        });
+        if (res.ok) {
+          const nowStr = new Date().toLocaleTimeString("es-CR", { hour: "2-digit", minute: "2-digit" });
+          updateSaveIndicator("☁️ Sincronizado " + nowStr);
+        }
+      } catch (e) {
+        console.warn("Cloud push error:", e);
+      }
+    }
+
+    async function pullFromCloud(silent = false) {
+      const cfg = getCloudConfig();
+      if (!cfg || !cfg.url) return;
+      try {
+        const res = await fetch(cfg.url, {
+          headers: cfg.token ? { "Authorization": "Bearer " + cfg.token } : {}
+        });
+        if (!res.ok) return;
+        const remote = await res.json();
+        if (remote && remote.catalogs && remote._updatedAt && (!state._updatedAt || remote._updatedAt > state._updatedAt)) {
+          state = remote;
+          const serialized = JSON.stringify(state);
+          try { localStorage.setItem(STORAGE_KEY, serialized); } catch (e) {}
+          saveToIDB(STORAGE_KEY, state);
+          renderCurrentView();
+          const nowStr = new Date().toLocaleTimeString("es-CR", { hour: "2-digit", minute: "2-digit" });
+          updateSaveIndicator("☁️ Actualizado " + nowStr);
+          if (!silent) showToast("☁️ Datos actualizados desde la nube");
+        }
+      } catch (e) {
+        console.warn("Cloud pull error:", e);
+      }
+    }
+
+    function startCloudPolling() {
+      clearInterval(cloudPollTimer);
+      const cfg = getCloudConfig();
+      if (cfg && cfg.url) {
+        cloudPollTimer = setInterval(() => pullFromCloud(true), 12000);
+      }
+    }
+
+    // =========================================================================
+    // 3. CALCULATIONS & METRICS ENGINE
+    // =========================================================================
+    function computeMetrics() {
+      const totalSinpe = state.sinpe.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+
+      let totalIngresos = 0;
+      let totalGananciasDist = 0;
+      let totalInvTarjeta = 0;
+      let totalInvEfectivo = 0;
+      state.ingresos.forEach(r => {
+        const m = Number(r.amount) || 0;
+        const pct = Number(r.invPct) || 0;
+        const ef = Number(r.invCash) || 0;
+        const tarj = (m * pct) - ef;
+        const gan = m - (tarj + ef);
+        totalIngresos += m;
+        totalInvTarjeta += tarj;
+        totalInvEfectivo += ef;
+        totalGananciasDist += gan;
+      });
+
+      // Client balances (Pendientes SUMIF)
+      const clientMap = {};
+      state.pendientes.forEach(r => {
+        const c = (r.client || "").trim();
+        if (!c) return;
+        clientMap[c] = (clientMap[c] || 0) + (Number(r.amount) || 0);
+      });
+      const totalPorCobrar = Object.values(clientMap).reduce((s, v) => s + v, 0);
+
+      // Inversión & Ganancias account movements
+      const invMovSinpe = state.inversion.reduce((s, r) => s + (Number(r.sinpe) || 0), 0);
+      const invMovCash = state.inversion.reduce((s, r) => s + (Number(r.cash) || 0), 0);
+      const ganMovSinpe = state.ganancias.reduce((s, r) => s + (Number(r.sinpe) || 0), 0);
+      const ganMovCash = state.ganancias.reduce((s, r) => s + (Number(r.cash) || 0), 0);
+
+      // Abonos
+      const totalAbonos = state.abonos.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+
+      // Invoices (.1 and .2)
+      const invSummary = {};
+      let totalComprasProveedores = 0;
+      let totalVentasFacturadas = 0;
+      let totalAbonosEnFacturas = 0;
+
+      Object.keys(state.invoices).forEach(k => {
+        const inv = state.invoices[k];
+        const buySub = inv.buy.items.reduce((s, it) => s + (Number(it.qty) || 0) * (Number(it.rate) || 0), 0);
+        const buyLineDisc = inv.buy.items.reduce((s, it) => s + (Number(it.discount) || 0), 0);
+        const buyTotalDisc = buyLineDisc + (Number(inv.buy.globalDiscount) || 0);
+        const buyNeto = Math.max(0, buySub - buyTotalDisc);
+        const buyIva = buyNeto * (Number(inv.buy.taxRate) || 0);
+        const buyTotalPagar = buyNeto + buyIva;
+
+        const sellTotal = inv.sell.reduce((s, it) => {
+          const isSalon = (it.client || "").trim().toLowerCase() === "salon" || (it.client || "").trim().toLowerCase() === "salón";
+          return s + (isSalon ? 0 : (Number(it.qty) || 1) * (Number(it.rate) || 0));
+        }, 0);
+        const sellAbonos = inv.sell.reduce((s, it) => s + (Number(it.abono) || 0), 0);
+        const sellSaldo = Math.max(0, sellTotal - sellAbonos);
+        const margenBruto = sellTotal - buyTotalPagar;
+
+        invSummary[k] = {
+          key: k,
+          id: inv.buy.id,
+          brand: inv.buy.brand,
+          supplier: inv.buy.supplier,
+          date: inv.buy.date,
+          buySub, buyTotalDisc, buyNeto, buyIva, buyTotalPagar,
+          sellTotal, sellAbonos, sellSaldo, margenBruto
+        };
+
+        totalComprasProveedores += buyTotalPagar;
+        totalVentasFacturadas += sellTotal;
+        totalAbonosEnFacturas += sellAbonos;
+      });
+
+      return {
+        totalSinpe,
+        totalIngresos,
+        totalGananciasDist,
+        totalInvTarjeta,
+        totalInvEfectivo,
+        totalInversionDist: totalInvTarjeta + totalInvEfectivo,
+        clientMap,
+        totalPorCobrar,
+        invMovSinpe,
+        invMovCash,
+        ganMovSinpe,
+        ganMovCash,
+        totalAbonos,
+        invSummary,
+        totalComprasProveedores,
+        totalVentasFacturadas,
+        totalAbonosEnFacturas
+      };
+    }
+
+    // =========================================================================
+    // 4. NAVIGATION & RENDER DISPATCH
+    // =========================================================================
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tab);
+      });
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderCurrentView() {
+      const root = document.getElementById("appRoot");
+      if (!root) return;
+      const m = computeMetrics();
+
+      switch (currentTab) {
+        case "resumen": root.innerHTML = renderResumen(m); break;
+        case "sinpe": root.innerHTML = renderSinpe(m); break;
+        case "ingresos": root.innerHTML = renderIngresos(m); break;
+        case "pendientes": root.innerHTML = renderPendientes(m); break;
+        case "abonos": root.innerHTML = renderAbonos(m); break;
+        case "inversion": root.innerHTML = renderCuentaMov("inversion", "Movimientos de Cuenta de Inversión / Egresos por Compras", m); break;
+        case "ganancias": root.innerHTML = renderCuentaMov("ganancias", "Movimientos de Cuenta de Ganancias / Egresos por Gastos", m); break;
+        case "facturas": root.innerHTML = renderFacturas(m); break;
+        case "estados": root.innerHTML = renderEstadosCuenta(m); break;
+        case "rendimientos": root.innerHTML = renderRendimientos(m); break;
+        case "catalogos": root.innerHTML = renderCatalogos(); break;
+      }
+    }
+
+    // =========================================================================
+    // 5. VIEW: RESUMEN (CABELLO)
+    // =========================================================================
+    function renderResumen(m) {
+      const invRowsHtml = Object.values(m.invSummary).map(iv => `
+        <tr>
+          <td><strong>${esc(iv.brand)}</strong></td>
+          <td>${esc(iv.id)}</td>
+          <td>${esc(iv.supplier)}</td>
+          <td class="num">${fmtCRC(iv.buyTotalPagar)}</td>
+          <td class="num">${fmtCRC(iv.sellTotal)}</td>
+          <td class="num">${fmtCRC(iv.sellAbonos)}</td>
+          <td class="num"><strong>${fmtCRC(iv.margenBruto)}</strong></td>
+          <td class="center no-print">
+            <button class="btn btn-sm btn-outline" onclick="selectedInvoiceKey='${iv.key}'; selectedInvoiceSub='buy'; switchTab('facturas')">Ver .1/.2</button>
+          </td>
+        </tr>
+      `).join("");
+
+      const clientSummaryHtml = Object.entries(m.clientMap).map(([cli, bal]) => `
+        <tr>
+          <td><strong>${esc(cli)}</strong></td>
+          <td class="num" style="color:${bal > 0 ? 'var(--danger)' : bal < 0 ? 'var(--info)' : 'var(--success)'}">
+            <strong>${fmtCRC(bal)}</strong>
+          </td>
+          <td>
+            ${bal > 0 ? '<span class="badge badge-warn">Saldo pendiente</span>' : bal < 0 ? '<span class="badge badge-info">Saldo a favor</span>' : '<span class="badge badge-success">Cancelado</span>'}
+          </td>
+          <td class="center no-print">
+            <button class="btn btn-sm btn-outline" onclick="selectedStatementMode='cliente'; selectedStatementClient='${esc(cli)}'; switchTab('estados')">Estado</button>
+          </td>
+        </tr>
+      `).join("");
+
+      return `
+        <div class="kpi-grid">
+          <div class="kpi-card success">
+            <div class="kpi-label">Registros SINPE / Ingresos</div>
+            <div class="kpi-value">${fmtCRC(m.totalSinpe)}</div>
+            <div class="kpi-sub">${state.sinpe.length - 1} ingresos registrados en Diciembre</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Ganancias Asignadas (${Math.round((1 - state.defaultInvPct) * 100)}%)</div>
+            <div class="kpi-value">${fmtCRC(m.totalGananciasDist)}</div>
+            <div class="kpi-sub">Cuenta *0005301389</div>
+          </div>
+          <div class="kpi-card info">
+            <div class="kpi-label">Inversión Asignada (${Math.round(state.defaultInvPct * 100)}%)</div>
+            <div class="kpi-value">${fmtCRC(m.totalInversionDist)}</div>
+            <div class="kpi-sub">Cuenta *0005447888</div>
+          </div>
+          <div class="kpi-card accent">
+            <div class="kpi-label">Pendientes por Cobrar</div>
+            <div class="kpi-value">${fmtCRC(m.totalPorCobrar)}</div>
+            <div class="kpi-sub">Suma neta de hoja Pendientes</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Total Abonos Recibidos</div>
+            <div class="kpi-value">${fmtCRC(m.totalAbonos)}</div>
+            <div class="kpi-sub">${state.abonos.length} abonos en hoja Abonos</div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="section-header">
+              <h2>🏦 Cuentas Contables y Parámetros — Elena Cubero</h2>
+              <button class="btn btn-sm btn-outline no-print" onclick="printSection('Resumen General')">🖨️ Imprimir</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Cuenta</th><th>Descripción</th></tr>
+                </thead>
+                <tbody>
+                  ${state.accounts.map((acc, i) => `
+                    <tr>
+                      <td><input type="text" value="${esc(acc.number)}" onchange="state.accounts[${i}].number=this.value; saveAllData()"></td>
+                      <td><input type="text" value="${esc(acc.name)}" onchange="state.accounts[${i}].name=this.value; saveAllData()"></td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+            <div style="margin-top:12px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <label style="font-size:0.83rem; font-weight:700;">Porcentaje Asignación Inversión (%):</label>
+              <input type="number" style="width:95px" step="1" min="0" max="100" value="${Math.round(state.defaultInvPct * 100)}"
+                onchange="updateGlobalInvPct(this.value)">
+              <span class="badge badge-info">Ganancia: ${Math.round((1 - state.defaultInvPct) * 100)}%</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="section-header">
+              <h2>👥 Saldos por Cliente (Hoja Pendientes)</h2>
+              <button class="btn btn-sm btn-primary no-print" onclick="switchTab('pendientes')">Ir a Pendientes</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Cliente</th><th class="num">Saldo</th><th>Estado</th><th class="center no-print">Acción</th></tr>
+                </thead>
+                <tbody>${clientSummaryHtml}</tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-header">
+            <h2>📦 Resumen Comparativo de Facturas de Proveedores (.1 vs .2)</h2>
+            <button class="btn btn-sm btn-outline no-print" onclick="switchTab('rendimientos')">Ver Rendimientos</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Marca</th>
+                  <th>Factura</th>
+                  <th>Proveedor</th>
+                  <th class="num">Compra (.1)</th>
+                  <th class="num">Venta Est. (.2)</th>
+                  <th class="num">Abonos (.2)</th>
+                  <th class="num">Margen Proyectado</th>
+                  <th class="center no-print">Detalle</th>
+                </tr>
+              </thead>
+              <tbody>${invRowsHtml}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateGlobalInvPct(pctVal) {
+      const p = Math.max(0, Math.min(100, Number(pctVal) || 0)) / 100;
+      state.defaultInvPct = p;
+      state.ingresos.forEach(r => { r.invPct = p; });
+      saveAllData(true);
+      renderCurrentView();
+    }
+
+    // =========================================================================
+    // 6. VIEW: REGISTROS SINPE
+    // =========================================================================
+    function renderSinpe(m) {
+      return `
+        <div class="card">
+          <div class="section-header">
+            <h2>📲 Registros SINPE / Ingresos Principal / Efectivo</h2>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <span class="badge badge-success" style="font-size:0.86rem; padding:6px 12px;">Total: ${fmtCRC(m.totalSinpe)}</span>
+              <button class="btn btn-sm btn-outline no-print" onclick="printSection('Registros SINPE')">🖨️ Imprimir</button>
+            </div>
+          </div>
+
+          <div class="inline-form no-print">
+            <div class="field">
+              <label>Fecha</label>
+              <input type="date" id="sinpeDate" value="2026-12-06">
+            </div>
+            <div class="field">
+              <label>Monto (₡)</label>
+              <input type="number" id="sinpeAmount" placeholder="25000">
+            </div>
+            <div class="field">
+              <label>Comprobante / Banco</label>
+              <input type="text" id="sinpeReceipt" placeholder="SINPE Banco Popular, comprobante...">
+            </div>
+            <div class="field">
+              <label>Cliente</label>
+              <input type="text" id="sinpeClient" placeholder="Nombre del cliente">
+            </div>
+            <div class="field">
+              <label>Nota</label>
+              <input type="text" id="sinpeNote" placeholder="Opcional">
+            </div>
+            <div class="field">
+              <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
+                <input type="checkbox" id="sinpeSyncControl" checked style="width:auto; min-height:auto;"> Replicar en Control Ingresos
+              </label>
+              <button class="btn btn-primary" style="width:100%" onclick="addSinpeRow()">+ Agregar SINPE</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th class="num">Monto</th>
+                  <th>Comprobante</th>
+                  <th>Cliente</th>
+                  <th>Nota</th>
+                  <th class="center no-print">Eliminar</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${state.sinpe.map((r, i) => `
+                  <tr>
+                    <td><input type="date" value="${esc(r.date)}" onchange="state.sinpe[${i}].date=this.value; saveAllData()"></td>
+                    <td class="num"><input type="number" class="num" value="${r.amount}" onchange="state.sinpe[${i}].amount=Number(this.value)||0; saveAllData(); renderCurrentView()"></td>
+                    <td><input type="text" value="${esc(r.receipt)}" onchange="state.sinpe[${i}].receipt=this.value; saveAllData()"></td>
+                    <td><input type="text" value="${esc(r.client)}" onchange="state.sinpe[${i}].client=this.value; saveAllData()"></td>
+                    <td><input type="text" value="${esc(r.note)}" onchange="state.sinpe[${i}].note=this.value; saveAllData()"></td>
+                    <td class="center no-print">
+                      <button class="btn btn-sm btn-danger" onclick="state.sinpe.splice(${i},1); saveAllData(true); renderCurrentView()">✕</button>
+                    </td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function addSinpeRow() {
+      const date = document.getElementById("sinpeDate").value || "2026-12-06";
+      const amount = Number(document.getElementById("sinpeAmount").value) || 0;
+      const receipt = document.getElementById("sinpeReceipt").value.trim();
+      const client = document.getElementById("sinpeClient").value.trim();
+      const note = document.getElementById("sinpeNote").value.trim();
+      const syncCtrl = document.getElementById("sinpeSyncControl").checked;
+
+      if (!amount && !receipt) return showToast("⚠️ Ingresa un monto o comprobante");
+      state.sinpe.push({ date, amount, receipt, client, note });
+      if (syncCtrl) {
+        state.ingresos.push({ date, amount, invPct: state.defaultInvPct, invCash: 0, note: client || receipt });
+      }
+      saveAllData(true);
+      renderCurrentView();
+    }
+
+    // =========================================================================
+    // 7. VIEW: CONTROL INGRESOS (40% / 60%)
+    // =========================================================================
+    function renderIngresos(m) {
+      return `
+        <div class="card">
+          <div class="section-header">
+            <h2>⚖️ Control de Ingresos — Distribución Automática (Ganancias vs Inversión)</h2>
+            <button class="btn btn-sm btn-outline no-print" onclick="printSection('Control de Ingresos')">🖨️ Imprimir</button>
+          </div>
+          <p style="font-size:0.82rem; color:var(--text-muted); margin-top:0;">
+            Fórmulas exactas del libro Excel: <code>Inversión Tarjeta = (Monto × %Inv) − Inversión Efectivo</code> |
+            <code>Ganancias = Monto − (Inversión Tarjeta + Inversión Efectivo)</code>
+          </p>
+
+          <div class="inline-form no-print">
+            <div class="field"><label>Fecha</label><input type="date" id="ingDate" value="2026-12-06"></div>
+            <div class="field"><label>Monto Total (₡)</label><input type="number" id="ingAmount" placeholder="25000"></div>
+            <div class="field"><label>% Inversión</label><input type="number" id="ingPct" value="${Math.round(state.defaultInvPct * 100)}"></div>
+            <div class="field"><label>Inversión Efectivo (₡)</label><input type="number" id="ingCash" value="0"></div>
+            <div class="field"><label>Nota</label><input type="text" id="ingNote" placeholder="Detalle"></div>
+            <div class="field"><button class="btn btn-primary" style="width:100%" onclick="addIngresoRow()">+ Agregar Fila</button></div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th class="num">Monto</th>
+                  <th class="num">Ganancias</th>
+                  <th class="num">% Inv.</th>
+                  <th class="num">Inv. Tarjeta</th>
+                  <th class="num">Inv. Efectivo</th>
+                  <th>Nota</th>
+                  <th class="center no-print">Eliminar</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${state.ingresos.map((r, i) => {
+                  const amt = Number(r.amount) || 0;
+                  const pct = Number(r.invPct) || 0;
+                  const ef = Number(r.invCash) || 0;
+                  const tarj = (amt * pct) - ef;
+                  const gan = amt - (tarj + ef);
+                  return `
+                    <tr>
+                      <td><input type="date" value="${esc(r.date)}" onchange="state.ingresos[${i}].date=this.value; saveAllData()"></td>
+                      <td class="num"><input type="number" class="num" value="${amt}" onchange="state.ingresos[${i}].amount=Number(this.value)||0; saveAllData(); renderCurrentView()"></td>
+                      <td class="num" style="color:var(--success); font-weight:700;">${fmtCRC(gan)}</td>
+                      <td class="num"><input type="number" class="num" style="width:70px" value="${Math.round(pct*100)}" onchange="state.ingresos[${i}].invPct=(Number(this.value)||0)/100; saveAllData(); renderCurrentView()"></td>
+                      <td class="num" style="color:var(--info); font-weight:700;">${fmtCRC(tarj)}</td>
+                      <td class="num"><input type="number" class="num" value="${ef}" onchange="state.ingresos[${i}].invCash=Number(this.value)||0; saveAllData(); renderCurrentView()"></td>
+                      <td><input type="text" value="${esc(r.note)}" onchange="state.ingresos[${i}].note=this.value; saveAllData()"></td>
+                      <td class="center no-print"><button class="btn btn-sm btn-danger" onclick="state.ingresos.splice(${i},1); saveAllData(true); renderCurrentView()">✕</button></td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+              <tfoot>
+                <tr style="font-weight:800; background:var(--primary-light);">
+                  <td>TOTALES</td>
+                  <td class="num">${fmtCRC(m.totalIngresos)}</td>
+                  <td class="num">${fmtCRC(m.totalGananciasDist)}</td>
+                  <td></td>
+                  <td class="num">${fmtCRC(m.totalInvTarjeta)}</td>
+                  <td class="num">${fmtCRC(m.totalInvEfectivo)}</td>
+                  <td colspan="2"></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function addIngresoRow() {
+      const date = document.getElementById("ingDate").value || "2026-12-06";
+      const amount = Number(document.getElementById("ingAmount").value) || 0;
+      const invPct = (Number(document.getElementById("ingPct").value) || 0) / 100;
+      const invCash = Number(document.getElementById("ingCash").value) || 0;
+      const note = document.getElementById("ingNote").value.trim();
+      state.ingresos.push({ date, amount, invPct, invCash, note });
+      saveAllData(true);
+      renderCurrentView();
+    }
+
+    // =========================================================================
+    // 8. VIEW: PENDIENTES (CUENTAS POR COBRAR)
+    // =========================================================================
+    function renderPendientes(m) {
+      return `
+        <div class="card">
+          <div class="section-header">
+            <h2>📋 Clientes con Pagos Pendientes / Cuentas por Cobrar</h2>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <span class="badge badge-warn" style="font-size:0.86rem; padding:6px 12px;">Saldo Neto Pendiente: ${fmtCRC(m.totalPorCobrar)}</span>
+              <button class="btn btn-sm btn-outline no-print" onclick="printSection('Cuentas por Cobrar')">🖨️ Imprimir</button>
+            </div>
+          </div>
+
+          <div class="table-wrap" style="margin-bottom:16px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Cliente (SUMIF Automático)</th>
+                  <th class="num">Saldo Actual</th>
+                  <th>Estado</th>
+                  <th class="center no-print">Registrar Abono</th>
+                  <th class="center no-print">Estado de Cuenta</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${Object.entries(m.clientMap).map(([cli, bal]) => `
+                  <tr>
+                    <td><strong>${esc(cli)}</strong></td>
+                    <td class="num" style="color:${bal > 0 ? 'var(--danger)' : bal < 0 ? 'var(--info)' : 'var(--success)'}; font-weight:800;">
+                      ${fmtCRC(bal)}
+                    </td>
+                    <td>
+                      ${bal > 0 ? '<span class="badge badge-warn">Pendiente de cobro</span>' : bal < 0 ? '<span class="badge badge-info">Saldo a favor</span>' : '<span class="badge badge-success">Saldado</span>'}
+                    </td>
+                    <td class="center no-print">
+                      <button class="btn btn-sm btn-accent" onclick="openQuickAbonoModal('${esc(cli)}', ${Math.max(0, bal)})">+ Abonar</button>
+                    </td>
+                    <td class="center no-print">
+                      <button class="btn btn-sm btn-outline" onclick="selectedStatementMode='cliente'; selectedStatementClient='${esc(cli)}'; switchTab('estados')">Ver Estado</button>
+                    </td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="inline-form no-print">
+            <div class="field"><label>Cliente</label><input type="text" id="pendClient" placeholder="Nombre del cliente"></div>
+            <div class="field"><label>Fecha</label><input type="date" id="pendDate" value="2026-12-06"></div>
+            <div class="field"><label>Cargo (+) o Abono (-)</label><input type="number" id="pendAmount" placeholder="25000 o -25000"></div>
+            <div class="field"><label>Concepto</label><input type="text" id="pendConcept" placeholder="Producto o abono"></div>
+            <div class="field"><button class="btn btn-primary" style="width:100%" onclick="addPendienteRow()">+ Registrar Movimiento</button></div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Cliente</th>
+                  <th>Fecha</th>
+                  <th class="num">Cargo / Abono</th>
+                  <th>Concepto</th>
+                  <th class="center no-print">Eliminar</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${state.pendientes.map((r, i) => `
+                  <tr>
+                    <td><input type="text" value="${esc(r.client)}" onchange="state.pendientes[${i}].client=this.value; saveAllData(); renderCurrentView()"></td>
+                    <td><input type="date" value="${esc(r.date)}" onchange="state.pendientes[${i}].date=this.value; saveAllData()"></td>
+                    <td class="num"><input type="number" class="num" style="color:${r.amount < 0 ? 'var(--success)' : 'var(--text)'}; font-weight:700;" value="${r.amount}" onchange="state.pendientes[${i}].amount=Number(this.value)||0; saveAllData(); renderCurrentView()"></td>
+                    <td><input type="text" value="${esc(r.concept)}" onchange="state.pendientes[${i}].concept=this.value; saveAllData()"></td>
+                    <td class="center no-print"><button class="btn btn-sm btn-danger" onclick="state.pendientes.splice(${i},1); saveAllData(true); renderCurrentView()">✕</button></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function addPendienteRow() {
+      const client = document.getElementById("pendClient").value.trim();
+      const date = document.getElementById("pendDate").value || "2026-12-06";
+      const amount = Number(document.getElementById("pendAmount").value) || 0;
+      const concept = document.getElementById("pendConcept").value.trim();
+      if (!client) return showToast("⚠️ Indica el nombre del cliente");
+      state.pendientes.push({ client, date, amount, concept });
+      saveAllData(true);
+      renderCurrentView();
+    }
+
+    function openQuickAbonoModal(clientName, suggestedAmt) {
+      const html = `
+        <div class="modal-head">
+          <h3>🧾 Registrar Abono con Factura — ${esc(clientName)}</h3>
+          <button class="btn btn-sm btn-outline" onclick="closeModal()">✕</button>
+        </div>
+        <div class="inline-form" style="grid-template-columns:1fr 1fr;">
+          <div class="field">
+            <label>Cliente</label>
+            <input type="text" id="qaClient" value="${esc(clientName)}">
+          </div>
+          <div class="field">
+            <label>Fecha</label>
+            <input type="date" id="qaDate" value="2026-12-06">
+          </div>
+          <div class="field">
+            <label>Monto del Abono (₡)</label>
+            <input type="number" id="qaAmount" value="${suggestedAmt || ''}" placeholder="25000">
+          </div>
+          <div class="field">
+            <label>Factura Asociada</label>
+            <select id="qaInvoice">
+              <option value="1621241106 (Alfaparf)">Factura 1621241106 (Alfaparf)</option>
+              <option value="FAC8789 (JCV)">Factura FAC8789 (JCV)</option>
+              <option value="41833 (PECOSA)">Factura 41833 (PECOSA)</option>
+              <option value="General">General / Otra Factura</option>
+            </select>
+          </div>
+          <div class="field" style="grid-column:1/-1;">
+            <label>Concepto</label>
+            <input type="text" id="qaConcept" value="Abono factura ${esc(clientName)}">
+          </div>
+          <div class="field" style="grid-column:1/-1;">
+            <label>Comprobante SINPE / Banco (Opcional)</label>
+            <input type="text" id="qaReceipt" placeholder="SINPE Banco Popular, comprobante...">
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; justify-content:flex-end;">
+          <button class="btn btn-outline" onclick="closeModal()">Cancelar</button>
+          <button class="btn btn-primary" onclick="submitQuickAbono()">💾 Guardar Abono y Sincronizar</button>
+        </div>
+      `;
+      openModal(html);
+    }
+
+    function submitQuickAbono() {
+      const client = document.getElementById("qaClient").value.trim();
+      const date = document.getElementById("qaDate").value || "2026-12-06";
+      const amount = Number(document.getElementById("qaAmount").value) || 0;
+      const invoiceRef = document.getElementById("qaInvoice").value;
+      const concept = document.getElementById("qaConcept").value.trim();
+      const receipt = document.getElementById("qaReceipt").value.trim();
+
+      if (!client || amount <= 0) return showToast("⚠️ Ingresa cliente y monto válido");
+
+      state.abonos.push({ client, date, amount, invoiceRef, concept });
+      state.pendientes.push({ client, date, amount: -Math.abs(amount), concept });
+      if (receipt) {
+        state.sinpe.push({ date, amount, receipt, client, note: invoiceRef });
+        state.ingresos.push({ date, amount, invPct: state.defaultInvPct, invCash: 0, note: client + " - " + invoiceRef });
+      }
+      closeModal();
+      saveAllData(true);
+      renderCurrentView();
+    }
+
+    // =========================================================================
+    // 9. VIEW: ABONOS + FACTURAS + COMPROBANTE PDF / IMAGEN PNG
+    // =========================================================================
+    function renderAbonos(m) {
+      // Group abonos by invoiceRef
+      const byInv = {};
+      state.abonos.forEach(a => {
+        const key = a.invoiceRef || "General";
+        byInv[key] = (byInv[key] || 0) + (Number(a.amount) || 0);
+      });
+
+      return `
+        <div class="card">
+          <div class="section-header">
+            <h2>🧾 Clientes con Abonos de Facturas / Cuentas de Facturas</h2>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <span class="badge badge-success" style="font-size:0.86rem; padding:6px 12px;">Total Abonos: ${fmtCRC(m.totalAbonos)}</span>
+              <button class="btn btn-sm btn-outline no-print" onclick="printSection('Abonos de Facturas')">🖨️ Imprimir Tabla</button>
+            </div>
+          </div>
+
+          <div class="pill-row">
+            ${Object.entries(byInv).map(([k, sum]) => `
+              <span class="badge badge-info" style="padding:6px 11px; font-size:0.8rem;">${esc(k)}: <strong>${fmtCRC(sum)}</strong></span>
+            `).join("")}
+          </div>
+
+          <div class="inline-form no-print">
+            <div class="field"><label>Cliente</label><input type="text" id="abClient" placeholder="Nombre del cliente"></div>
+            <div class="field"><label>Fecha</label><input type="date" id="abDate" value="2026-12-06"></div>
+            <div class="field"><label>Monto Abonado (₡)</label><input type="number" id="abAmount" placeholder="25000"></div>
+            <div class="field">
+              <label>Factura Asociada</label>
+              <input type="text" list="invoiceRefOptions" id="abInvoice" placeholder="Ej. FAC8789 (JCV)">
+              <datalist id="invoiceRefOptions">
+                <option value="1621241106 (Alfaparf)">
+                <option value="FAC8789 (JCV)">
+                <option value="41833 (PECOSA)">
+                <option value="General">
+              </datalist>
+            </div>
+            <div class="field"><label>Concepto</label><input type="text" id="abConcept" placeholder="Cancela o abona factura..."></div>
+            <div class="field"><button class="btn btn-primary" style="width:100%" onclick="addAbonoRow()">+ Registrar Abono</button></div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Cliente</th>
+                  <th>Fecha</th>
+                  <th class="num">Monto</th>
+                  <th>Factura Asociada</th>
+                  <th>Concepto</th>
+                  <th class="center no-print">Factura / Recibo</th>
+                  <th class="center no-print">Eliminar</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${state.abonos.map((r, i) => `
+                  <tr>
+                    <td><input type="text" value="${esc(r.client)}" onchange="state.abonos[${i}].client=this.value; saveAllData()"></td>
+                    <td><input type="date" value="${esc(r.date)}" onchange="state.abonos[${i}].date=this.value; saveAllData()"></td>
+                    <td class="num"><input type="number" class="num" style="font-weight:700; color:var(--success);" value="${r.amount}" onchange="state.abonos[${i}].amount=Number(this.value)||0; saveAllData(); renderCurrentView()"></td>
+                    <td><input type="text" list="invoiceRefOptions" value="${esc(r.invoiceRef || '')}" onchange="state.abonos[${i}].invoiceRef=this.value; saveAllData(); renderCurrentView()"></td>
+                    <td><input type="text" value="${esc(r.concept)}" onchange="state.abonos[${i}].concept=this.value; saveAllData()"></td>
+                    <td class="center no-print">
+                      <button class="btn btn-sm btn-accent" onclick="openAbonoReceiptModal(${i})">📄 Recibo PDF / PNG</button>
+                    </td>
+                    <td class="center no-print">
+                      <button class="btn btn-sm btn-danger" onclick="state.abonos.splice(${i},1); saveAllData(true); renderCurrentView()">✕</button>
+                    </td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function addAbonoRow() {
+      const client = document.getElementById("abClient").value.trim();
+      const date = document.getElementById("abDate").value || "2026-12-06";
+      const amount = Number(document.getElementById("abAmount").value) || 0;
+      const invoiceRef = document.getElementById("abInvoice").value.trim() || "General";
+      const concept = document.getElementById("abConcept").value.trim();
+      if (!client || amount <= 0) return showToast("⚠️ Indica cliente y monto del abono");
+      state.abonos.push({ client, date, amount, invoiceRef, concept });
+      saveAllData(true);
+      renderCurrentView();
+    }
+
+    // =========================================================================
+    // 10. VIEW: CUENTA DE INVERSIÓN Y CUENTA DE GANANCIAS
+    // =========================================================================
+    function renderCuentaMov(key, title, m) {
+      const rows = state[key];
+      const totSinpe = rows.reduce((s, r) => s + (Number(r.sinpe) || 0), 0);
+      const totCash = rows.reduce((s, r) => s + (Number(r.cash) || 0), 0);
+
+      return `
+        <div class="card">
+          <div class="section-header">
+            <h2>${key === 'inversion' ? '📦' : '💰'} ${title}</h2>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <span class="badge badge-info" style="padding:6px 11px;">SINPE: ${fmtCRC(totSinpe)} | Efectivo: ${fmtCRC(totCash)} | Total: ${fmtCRC(totSinpe + totCash)}</span>
+              <button class="btn btn-sm btn-outline no-print" onclick="printSection('${esc(title)}')">🖨️ Imprimir</button>
+            </div>
+          </div>
+
+          <div class="inline-form no-print">
+            <div class="field"><label>Fecha</label><input type="date" id="cmDate" value="2026-12-06"></div>
+            <div class="field"><label>SINPE (₡)</label><input type="number" id="cmSinpe" value="0"></div>
+            <div class="field"><label>Efectivo (₡)</label><input type="number" id="cmCash" value="0"></div>
+            <div class="field"><label>Concepto</label><input type="text" id="cmConcept" placeholder="Descripción del movimiento"></div>
+            <div class="field"><label>Nota</label><input type="text" id="cmNote" placeholder="Opcional"></div>
+            <div class="field"><button class="btn btn-primary" style="width:100%" onclick="addCuentaMovRow('${key}')">+ Agregar</button></div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th class="num">SINPE</th>
+                  <th class="num">Efectivo</th>
+                  <th>Concepto</th>
+                  <th>Nota</th>
+                  <th class="center no-print">Eliminar</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.map((r, i) => `
+                  <tr>
+                    <td><input type="date" value="${esc(r.date)}" onchange="state['${key}'][${i}].date=this.value; saveAllData()"></td>
+                    <td class="num"><input type="number" class="num" value="${r.sinpe}" onchange="state['${key}'][${i}].sinpe=Number(this.value)||0; saveAllData(); renderCurrentView()"></td>
+                    <td class="num"><input type="number" class="num" value="${r.cash}" onchange="state['${key}'][${i}].cash=Number(this.value)||0; saveAllData(); renderCurrentView()"></td>
+                    <td><input type="text" value="${esc(r.concept)}" onchange="state['${key}'][${i}].concept=this.value; saveAllData()"></td>
+                    <td><input type="text" value="${esc(r.note)}" onchange="state['${key}'][${i}].note=this.value; saveAllData()"></td>
+                    <td class="center no-print"><button class="btn btn-sm btn-danger" onclick="state['${key}'].splice(${i},1); saveAllData(true); renderCurrentView()">✕</button></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function addCuentaMovRow(key) {
+      const date = document.getElementById("cmDate").value || "2026-12-06";
+      const sinpe = Number(document.getElementById("cmSinpe").value) || 0;
+      const cash = Number(document.getElementById("cmCash").value) || 0;
+      const concept = document.getElementById("cmConcept").value.trim();
+      const note = document.getElementById("cmNote").value.trim();
+      state[key].push({ date, sinpe, cash, concept, note });
+      saveAllData(true);
+      renderCurrentView();
+    }
+
+    // =========================================================================
+    // 11. VIEW: FACTURAS DE PROVEEDORES (.1 COMPRA Y .2 VENTA / ABONOS)
+    // =========================================================================
+    function renderFacturas(m) {
+      const inv = state.invoices[selectedInvoiceKey];
+      const sum = m.invSummary[selectedInvoiceKey];
+
+      const brandPills = Object.keys(state.invoices).map(k => {
+        const b = state.invoices[k].buy;
+        return `<button class="pill-btn ${selectedInvoiceKey === k ? 'active' : ''}" onclick="selectedInvoiceKey='${k}'; renderCurrentView()">
+          ${esc(b.brand)} — #${esc(b.id)}
+        </button>`;
+      }).join("");
+
+      const subPills = `
+        <div class="pill-row">
+          <button class="pill-btn ${selectedInvoiceSub === 'buy' ? 'active' : ''}" onclick="selectedInvoiceSub='buy'; renderCurrentView()">
+            📥 Factura Compra (.1)
+          </button>
+          <button class="pill-btn ${selectedInvoiceSub === 'sell' ? 'active' : ''}" onclick="selectedInvoiceSub='sell'; renderCurrentView()">
+            📤 Venta / Abonos por Unidad (.2)
+          </button>
+          <button class="btn btn-sm btn-accent no-print" onclick="openSupplierInvoicePreview('${selectedInvoiceKey}', '${selectedInvoiceSub}')">
+            🖼️ Generar Imagen PNG / PDF de Factura
+          </button>
+        </div>
+      `;
+
+      if (selectedInvoiceSub === "buy") {
+        return `
+          <div class="card">
+            <div class="section-header">
+              <h2>🗂️ Factura ${esc(inv.buy.brand)} — Código ${esc(inv.buy.id)} (Compra .1)</h2>
+              <button class="btn btn-sm btn-outline no-print" onclick="printSection('Factura ${esc(inv.buy.brand)}')">🖨️ Imprimir</button>
+            </div>
+            <div class="pill-row">${brandPills}</div>
+            ${subPills}
+
+            <div class="inline-form">
+              <div class="field"><label>Proveedor</label><input type="text" value="${esc(inv.buy.supplier)}" onchange="state.invoices['${selectedInvoiceKey}'].buy.supplier=this.value; saveAllData()"></div>
+              <div class="field"><label>Fecha Factura</label><input type="date" value="${esc(inv.buy.date)}" onchange="state.invoices['${selectedInvoiceKey}'].buy.date=this.value; saveAllData()"></div>
+              <div class="field"><label>IVA (%)</label><input type="number" step="0.1" value="${(inv.buy.taxRate * 100).toFixed(1)}" onchange="state.invoices['${selectedInvoiceKey}'].buy.taxRate=(Number(this.value)||0)/100; saveAllData(); renderCurrentView()"></div>
+              <div class="field"><label>Descuento Global (₡)</label><input type="number" value="${inv.buy.globalDiscount}" onchange="state.invoices['${selectedInvoiceKey}'].buy.globalDiscount=Number(this.value)||0; saveAllData(); renderCurrentView()"></div>
+              <div class="field no-print">
+                <button class="btn btn-primary" style="width:100%" onclick="addBuyItem('${selectedInvoiceKey}')">+ Línea Compra</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Código</th>
+                    <th>Producto</th>
+                    <th class="num">Cant.</th>
+                    <th class="num">Tarifa Unit.</th>
+                    <th class="num">Descuento</th>
+                    <th class="num">Subtotal</th>
+                    <th class="center no-print">Eliminar</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${inv.buy.items.map((it, idx) => {
+                    const lineTot = (Number(it.qty) || 0) * (Number(it.rate) || 0);
+                    return `
+                      <tr>
+                        <td><input type="text" style="width:105px" value="${esc(it.code)}" onchange="state.invoices['${selectedInvoiceKey}'].buy.items[${idx}].code=this.value; saveAllData()"></td>
+                        <td><input type="text" value="${esc(it.name)}" onchange="state.invoices['${selectedInvoiceKey}'].buy.items[${idx}].name=this.value; saveAllData()"></td>
+                        <td class="num"><input type="number" class="num" style="width:65px" value="${it.qty}" onchange="state.invoices['${selectedInvoiceKey}'].buy.items[${idx}].qty=Number(this.value)||0; saveAllData(); renderCurrentView()"></td>
+                        <td class="num"><input type="number" class="num" style="width:110px" value="${it.rate}" onchange="state.invoices['${selectedInvoiceKey}'].buy.items[${idx}].rate=Number(this.value)||0; saveAllData(); renderCurrentView()"></td>
+                        <td class="num"><input type="number" class="num" style="width:100px" value="${it.discount}" onchange="state.invoices['${selectedInvoiceKey}'].buy.items[${idx}].discount=Number(this.value)||0; saveAllData(); renderCurrentView()"></td>
+                        <td class="num"><strong>${fmtCRC(lineTot)}</strong></td>
+                        <td class="center no-print"><button class="btn btn-sm btn-danger" onclick="state.invoices['${selectedInvoiceKey}'].buy.items.splice(${idx},1); saveAllData(true); renderCurrentView()">✕</button></td>
+                      </tr>
+                    `;
+                  }).join("")}
+                </tbody>
+              </table>
+            </div>
+
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-top:14px;">
+              <div class="kpi-card">
+                <div class="kpi-label">Subtotal Bruto</div>
+                <div class="kpi-value">${fmtCRC(sum.buySub)}</div>
+              </div>
+              <div class="kpi-card accent">
+                <div class="kpi-label">Descuento Aplicado</div>
+                <div class="kpi-value">-${fmtCRC(sum.buyTotalDisc)}</div>
+              </div>
+              <div class="kpi-card info">
+                <div class="kpi-label">IVA (${(inv.buy.taxRate * 100).toFixed(1)}%)</div>
+                <div class="kpi-value">${fmtCRC(sum.buyIva)}</div>
+              </div>
+              <div class="kpi-card success">
+                <div class="kpi-label">TOTAL A PAGAR</div>
+                <div class="kpi-value">${fmtCRC(sum.buyTotalPagar)}</div>
+              </div>
+            </div>
+
+            <div class="field" style="margin-top:12px;">
+              <label>Observaciones de Pago</label>
+              <textarea rows="2" onchange="state.invoices['${selectedInvoiceKey}'].buy.obs=this.value; saveAllData()">${esc(inv.buy.obs)}</textarea>
+            </div>
+          </div>
+        `;
+      }
+
+      // Sub-view: SELL (.2)
+      return `
+        <div class="card">
+          <div class="section-header">
+            <h2>📤 Venta y Abonos por Unidad — ${esc(inv.buy.brand)} #${esc(inv.buy.id)} (.2)</h2>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-sm btn-primary no-print" onclick="addSellItem('${selectedInvoiceKey}')">+ Unidad</button>
+              <button class="btn btn-sm btn-outline no-print" onclick="printSection('Venta Factura ${esc(inv.buy.brand)}')">🖨️ Imprimir</button>
+            </div>
+          </div>
+          <div class="pill-row">${brandPills}</div>
+          ${subPills}
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Código</th>
+                  <th>Producto</th>
+                  <th>Cliente Vendido</th>
+                  <th>Fecha</th>
+                  <th class="num">Tarifa Venta</th>
+                  <th class="num">Abono</th>
+                  <th class="num">Saldo</th>
+                  <th>Estado</th>
+                  <th class="center no-print">Eliminar</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${inv.sell.map((it, idx) => {
+                  const cli = (it.client || "").trim();
+                  const isSalon = cli.toLowerCase() === "salon" || cli.toLowerCase() === "salón";
+                  const rate = Number(it.rate) || 0;
+                  const abono = Number(it.abono) || 0;
+                  const saldo = isSalon ? 0 : Math.max(0, rate - abono);
+                  let badge = '<span class="badge badge-info">En stock</span>';
+                  if (isSalon) badge = '<span class="badge badge-warn">Uso en Salón</span>';
+                  else if (cli && saldo === 0 && rate > 0) badge = '<span class="badge badge-success">Pagado</span>';
+                  else if (cli && saldo > 0) badge = '<span class="badge badge-danger">Pendiente</span>';
+
+                  return `
+                    <tr>
+                      <td><input type="text" style="width:95px" value="${esc(it.code)}" onchange="state.invoices['${selectedInvoiceKey}'].sell[${idx}].code=this.value; saveAllData()"></td>
+                      <td><input type="text" value="${esc(it.name)}" onchange="state.invoices['${selectedInvoiceKey}'].sell[${idx}].name=this.value; saveAllData()"></td>
+                      <td><input type="text" placeholder="Disponible / Cliente / Salon" value="${esc(it.client)}" onchange="state.invoices['${selectedInvoiceKey}'].sell[${idx}].client=this.value; saveAllData(); renderCurrentView()"></td>
+                      <td><input type="date" value="${esc(it.date)}" onchange="state.invoices['${selectedInvoiceKey}'].sell[${idx}].date=this.value; saveAllData()"></td>
+                      <td class="num"><input type="number" class="num" style="width:95px" value="${rate}" onchange="state.invoices['${selectedInvoiceKey}'].sell[${idx}].rate=Number(this.value)||0; saveAllData(); renderCurrentView()"></td>
+                      <td class="num"><input type="number" class="num" style="width:95px" value="${abono}" onchange="state.invoices['${selectedInvoiceKey}'].sell[${idx}].abono=Number(this.value)||0; saveAllData(); renderCurrentView()"></td>
+                      <td class="num"><strong>${fmtCRC(saldo)}</strong></td>
+                      <td>${badge}</td>
+                      <td class="center no-print"><button class="btn btn-sm btn-danger" onclick="state.invoices['${selectedInvoiceKey}'].sell.splice(${idx},1); saveAllData(true); renderCurrentView()">✕</button></td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+              <tfoot>
+                <tr style="font-weight:800; background:var(--primary-light);">
+                  <td colspan="4">TOTALES VENTA (.2)</td>
+                  <td class="num">${fmtCRC(sum.sellTotal)}</td>
+                  <td class="num">${fmtCRC(sum.sellAbonos)}</td>
+                  <td class="num">${fmtCRC(sum.sellSaldo)}</td>
+                  <td colspan="2"></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function addBuyItem(k) {
+      state.invoices[k].buy.items.push({ code: "", name: "", qty: 1, rate: 0, discount: 0 });
+      saveAllData(true);
+      renderCurrentView();
+    }
+
+    function addSellItem(k) {
+      const b = state.invoices[k].buy;
+      state.invoices[k].sell.push({ code: "", name: "", qty: 1, client: "", date: "", rate: 0, abono: 0, invoiceRef: `${b.id} (${b.brand})` });
+      saveAllData(true);
+      renderCurrentView();
+    }
+
+    // =========================================================================
+    // 12. VIEW: ESTADOS DE CUENTA (GENERAL, POR CLIENTE, POR FACTURA)
+    // =========================================================================
+    function renderEstadosCuenta(m) {
+      const clients = Object.keys(m.clientMap);
+      if (!selectedStatementClient && clients.length > 0) selectedStatementClient = clients[0];
+
+      const modePills = `
+        <div class="pill-row">
+          <button class="pill-btn ${selectedStatementMode === 'general' ? 'active' : ''}" onclick="selectedStatementMode='general'; renderCurrentView()">🏦 Estado General</button>
+          <button class="pill-btn ${selectedStatementMode === 'cliente' ? 'active' : ''}" onclick="selectedStatementMode='cliente'; renderCurrentView()">👤 Estado por Cliente</button>
+          <button class="pill-btn ${selectedStatementMode === 'factura' ? 'active' : ''}" onclick="selectedStatementMode='factura'; renderCurrentView()">🧾 Estado por Factura</button>
+        </div>
+      `;
+
+      if (selectedStatementMode === "general") {
+        return `
+          <div class="card">
+            <div class="section-header">
+              <h2>📊 Estado de Cuenta General — Elena Cubero (Diciembre 2026)</h2>
+              <button class="btn btn-sm btn-outline no-print" onclick="printSection('Estado de Cuenta General')">🖨️ Imprimir Estado</button>
+            </div>
+            ${modePills}
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Concepto Contable</th><th>Cuenta / Referencia</th><th class="num">Monto</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Total Ingresos SINPE / Principal</td><td>*0002455254</td><td class="num"><strong>${fmtCRC(m.totalSinpe)}</strong></td></tr>
+                  <tr><td>Distribución a Ganancias (${Math.round((1 - state.defaultInvPct) * 100)}%)</td><td>*0005301389</td><td class="num" style="color:var(--success)">${fmtCRC(m.totalGananciasDist)}</td></tr>
+                  <tr><td>Distribución a Inversión (${Math.round(state.defaultInvPct * 100)}%)</td><td>*0005447888</td><td class="num" style="color:var(--info)">${fmtCRC(m.totalInversionDist)}</td></tr>
+                  <tr><td>Total Abonos de Facturas Registrados</td><td>Hoja Abonos</td><td class="num">${fmtCRC(m.totalAbonos)}</td></tr>
+                  <tr><td>Cuentas por Cobrar Netas (Pendientes)</td><td>Hoja Pendientes</td><td class="num" style="color:var(--danger)"><strong>${fmtCRC(m.totalPorCobrar)}</strong></td></tr>
+                  <tr><td>Total Compras Facturadas a Proveedores</td><td>Facturas .1</td><td class="num">${fmtCRC(m.totalComprasProveedores)}</td></tr>
+                  <tr><td>Total Ventas Proyectadas en Facturas</td><td>Ventas .2</td><td class="num">${fmtCRC(m.totalVentasFacturadas)}</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      if (selectedStatementMode === "cliente") {
+        const movs = state.pendientes.filter(r => (r.client || "").trim().toLowerCase() === selectedStatementClient.toLowerCase());
+        let running = 0;
+        return `
+          <div class="card">
+            <div class="section-header">
+              <h2>👤 Estado de Cuenta por Cliente: ${esc(selectedStatementClient)}</h2>
+              <button class="btn btn-sm btn-outline no-print" onclick="printSection('Estado de Cuenta ${esc(selectedStatementClient)}')">🖨️ Imprimir Estado</button>
+            </div>
+            ${modePills}
+            <div class="inline-form no-print" style="max-width:420px;">
+              <div class="field">
+                <label>Seleccionar Cliente</label>
+                <select onchange="selectedStatementClient=this.value; renderCurrentView()">
+                  ${clients.map(c => `<option value="${esc(c)}" ${c === selectedStatementClient ? 'selected' : ''}>${esc(c)}</option>`).join("")}
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Fecha</th><th>Concepto</th><th class="num">Cargo</th><th class="num">Abono</th><th class="num">Saldo Acumulado</th></tr>
+                </thead>
+                <tbody>
+                  ${movs.map(mv => {
+                    const amt = Number(mv.amount) || 0;
+                    running += amt;
+                    return `
+                      <tr>
+                        <td>${esc(mv.date)}</td>
+                        <td>${esc(mv.concept)}</td>
+                        <td class="num">${amt > 0 ? fmtCRC(amt) : "—"}</td>
+                        <td class="num" style="color:var(--success)">${amt < 0 ? fmtCRC(Math.abs(amt)) : "—"}</td>
+                        <td class="num"><strong>${fmtCRC(running)}</strong></td>
+                      </tr>
+                    `;
+                  }).join("")}
+                </tbody>
+                <tfoot>
+                  <tr style="font-weight:800; background:var(--primary-light);">
+                    <td colspan="4">SALDO FINAL DEL CLIENTE</td>
+                    <td class="num">${fmtCRC(running)}</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      // Mode: factura
+      const iv = m.invSummary[selectedStatementInvoice];
+      const relatedAbonos = state.abonos.filter(a => (a.invoiceRef || "").toLowerCase().includes(iv.id.toLowerCase()));
+      return `
+        <div class="card">
+          <div class="section-header">
+            <h2>🧾 Estado de Cuenta por Factura: ${esc(iv.brand)} #${esc(iv.id)}</h2>
+            <button class="btn btn-sm btn-outline no-print" onclick="printSection('Estado Factura ${esc(iv.id)}')">🖨️ Imprimir</button>
+          </div>
+          ${modePills}
+          <div class="pill-row no-print">
+            ${Object.values(m.invSummary).map(x => `
+              <button class="pill-btn ${selectedStatementInvoice === x.key ? 'active' : ''}" onclick="selectedStatementInvoice='${x.key}'; renderCurrentView()">
+                ${esc(x.brand)} #${esc(x.id)}
+              </button>
+            `).join("")}
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi-card"><div class="kpi-label">Costo Compra (.1)</div><div class="kpi-value">${fmtCRC(iv.buyTotalPagar)}</div></div>
+            <div class="kpi-card info"><div class="kpi-label">Venta Total (.2)</div><div class="kpi-value">${fmtCRC(iv.sellTotal)}</div></div>
+            <div class="kpi-card success"><div class="kpi-label">Abonos Registrados</div><div class="kpi-value">${fmtCRC(iv.sellAbonos)}</div></div>
+            <div class="kpi-card accent"><div class="kpi-label">Por Recuperar en .2</div><div class="kpi-value">${fmtCRC(iv.sellSaldo)}</div></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Cliente</th><th>Fecha</th><th class="num">Monto Abonado</th><th>Concepto</th></tr></thead>
+              <tbody>
+                ${relatedAbonos.length ? relatedAbonos.map(a => `
+                  <tr><td>${esc(a.client)}</td><td>${esc(a.date)}</td><td class="num">${fmtCRC(a.amount)}</td><td>${esc(a.concept)}</td></tr>
+                `).join("") : `<tr><td colspan="4" class="center">Sin abonos vinculados directamente en hoja Abonos</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 13. VIEW: RENDIMIENTOS CONTABLES + GRÁFICO SVG
+    // =========================================================================
+    function renderRendimientos(m) {
+      const items = Object.values(m.invSummary);
+      const maxVal = Math.max(1, ...items.map(i => Math.max(i.buyTotalPagar, i.sellTotal)));
+      const margenGlobal = m.totalVentasFacturadas - m.totalComprasProveedores;
+      const roiPct = m.totalComprasProveedores > 0 ? ((margenGlobal / m.totalComprasProveedores) * 100) : 0;
+
+      return `
+        <div class="card">
+          <div class="section-header">
+            <h2>📈 Rendimientos Contables y Márgenes — Diciembre 2026</h2>
+            <button class="btn btn-sm btn-outline no-print" onclick="printSection('Rendimientos Contables')">🖨️ Imprimir Reporte</button>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card"><div class="kpi-label">Inversión Total Compras</div><div class="kpi-value">${fmtCRC(m.totalComprasProveedores)}</div></div>
+            <div class="kpi-card info"><div class="kpi-label">Venta Proyectada Total</div><div class="kpi-value">${fmtCRC(m.totalVentasFacturadas)}</div></div>
+            <div class="kpi-card success"><div class="kpi-label">Utilidad Bruta Proyectada</div><div class="kpi-value">${fmtCRC(margenGlobal)}</div></div>
+            <div class="kpi-card accent"><div class="kpi-label">ROI sobre Compra</div><div class="kpi-value">${roiPct.toFixed(1)}%</div></div>
+          </div>
+
+          <div style="margin:16px 0; padding:14px; border:1px solid var(--border); border-radius:10px; background:var(--surface-soft);">
+            <h3 style="margin:0 0 10px; font-size:0.95rem; color:var(--primary);">Comparativa Visual: Costo de Compra (.1) vs Venta Proyectada (.2)</h3>
+            <svg width="100%" height="${items.length * 64 + 30}" viewBox="0 0 700 ${items.length * 64 + 30}">
+              ${items.map((it, idx) => {
+                const y = idx * 64 + 12;
+                const wBuy = Math.max(6, (it.buyTotalPagar / maxVal) * 440);
+                const wSell = Math.max(6, (it.sellTotal / maxVal) * 440);
+                return `
+                  <text x="8" y="${y + 14}" font-size="12" font-weight="700" fill="#1f2421">${esc(it.brand)} (#${esc(it.id)})</text>
+                  <rect x="175" y="${y + 2}" width="${wBuy}" height="14" rx="4" fill="#a66e38"></rect>
+                  <text x="${182 + wBuy}" y="${y + 13}" font-size="11" fill="#646a66">Compra: ${fmtCRC(it.buyTotalPagar)}</text>
+                  <rect x="175" y="${y + 20}" width="${wSell}" height="14" rx="4" fill="#2d4739"></rect>
+                  <text x="${182 + wSell}" y="${y + 31}" font-size="11" fill="#2d4739" font-weight="700">Venta: ${fmtCRC(it.sellTotal)}</text>
+                `;
+              }).join("")}
+            </svg>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Marca / Factura</th>
+                  <th class="num">Costo Compra</th>
+                  <th class="num">Venta Proyectada</th>
+                  <th class="num">Utilidad Bruta</th>
+                  <th class="num">Margen %</th>
+                  <th class="num">Recuperado (Abonos)</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${items.map(it => {
+                  const mPct = it.buyTotalPagar > 0 ? ((it.margenBruto / it.buyTotalPagar) * 100) : 0;
+                  return `
+                    <tr>
+                      <td><strong>${esc(it.brand)}</strong> (#${esc(it.id)})</td>
+                      <td class="num">${fmtCRC(it.buyTotalPagar)}</td>
+                      <td class="num">${fmtCRC(it.sellTotal)}</td>
+                      <td class="num" style="color:${it.margenBruto >= 0 ? 'var(--success)' : 'var(--danger)'}; font-weight:700;">${fmtCRC(it.margenBruto)}</td>
+                      <td class="num">${mPct.toFixed(1)}%</td>
+                      <td class="num">${fmtCRC(it.sellAbonos)}</td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 14. VIEW: CATÁLOGOS DE PRODUCTOS (6 MARCAS)
+    // =========================================================================
+    function renderCatalogos() {
+      const brands = Object.keys(state.catalogs);
+      const list = state.catalogs[selectedCatalogBrand] || [];
+      const query = (window._catSearch || "").toLowerCase();
+      const filtered = list.filter(it =>
+        it.code.toLowerCase().includes(query) || it.name.toLowerCase().includes(query)
+      );
+
+      return `
+        <div class="card">
+          <div class="section-header">
+            <h2>🏷️ Catálogos de Códigos de Productos (6 Marcas)</h2>
+            <span class="badge badge-info">${list.length} productos en ${esc(selectedCatalogBrand)}</span>
+          </div>
+
+          <div class="pill-row">
+            ${brands.map(b => `
+              <button class="pill-btn ${selectedCatalogBrand === b ? 'active' : ''}" onclick="selectedCatalogBrand='${b}'; renderCurrentView()">
+                ${esc(b)} (${state.catalogs[b].length})
+              </button>
+            `).join("")}
+          </div>
+
+          <div class="inline-form no-print">
+            <div class="field">
+              <label>Buscar en ${esc(selectedCatalogBrand)}</label>
+              <input type="text" value="${esc(window._catSearch || '')}" placeholder="Código o nombre..." oninput="window._catSearch=this.value; renderCurrentView()">
+            </div>
+            <div class="field">
+              <label>Nuevo Código</label>
+              <input type="text" id="newCatCode" placeholder="Ej. .023">
+            </div>
+            <div class="field">
+              <label>Nombre del Producto</label>
+              <input type="text" id="newCatName" placeholder="Ej. Tratamiento capilar...">
+            </div>
+            <div class="field">
+              <button class="btn btn-primary" style="width:100%" onclick="addCatalogProduct()">+ Agregar Código</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th style="width:140px">Código</th><th>Producto</th><th class="center no-print" style="width:90px">Eliminar</th></tr>
+              </thead>
+              <tbody>
+                ${filtered.map((it) => {
+                  const realIdx = list.indexOf(it);
+                  return `
+                    <tr>
+                      <td><input type="text" value="${esc(it.code)}" onchange="state.catalogs['${selectedCatalogBrand}'][${realIdx}].code=this.value; saveAllData()"></td>
+                      <td><input type="text" value="${esc(it.name)}" onchange="state.catalogs['${selectedCatalogBrand}'][${realIdx}].name=this.value; saveAllData()"></td>
+                      <td class="center no-print"><button class="btn btn-sm btn-danger" onclick="state.catalogs['${selectedCatalogBrand}'].splice(${realIdx},1); saveAllData(true); renderCurrentView()">✕</button></td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function addCatalogProduct() {
+      const code = document.getElementById("newCatCode").value.trim();
+      const name = document.getElementById("newCatName").value.trim();
+      if (!code && !name) return showToast("⚠️ Ingresa código o nombre");
+      state.catalogs[selectedCatalogBrand].push({ code, name });
+      saveAllData(true);
+      renderCurrentView();
+    }
+
+    // =========================================================================
+    // 15. GENERACIÓN DE IMAGEN PNG Y PDF REAL PARA FACTURAS Y RECIBOS DE ABONO
+    // =========================================================================
+    function renderReceiptCanvas(docData) {
+      const canvas = document.createElement("canvas");
+      const width = 820;
+      const lineH = 28;
+      const rowsCount = docData.lines.length;
+      const height = 390 + rowsCount * lineH + 140;
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+
+      // Background
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, width, height);
+
+      // Header Banner
+      ctx.fillStyle = "#2d4739";
+      ctx.fillRect(0, 0, width, 110);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 24px sans-serif";
+      ctx.fillText("CONTABILIDAD CABELLO — ELENA CUBERO", 36, 46);
+      ctx.font = "15px sans-serif";
+      ctx.fillStyle = "#dce7e0";
+      ctx.fillText(docData.subtitle, 36, 74);
+      ctx.fillText("Periodo: Diciembre 2026  |  San José, Costa Rica", 36, 95);
+
+      // Meta box
+      ctx.fillStyle = "#f6f4f0";
+      ctx.fillRect(36, 130, width - 72, 115);
+      ctx.strokeStyle = "#d0c6b6";
+      ctx.strokeRect(36, 130, width - 72, 115);
+
+      ctx.fillStyle = "#1f2421";
+      ctx.font = "bold 15px sans-serif";
+      ctx.fillText("Documento N°: " + docData.docNumber, 52, 158);
+      ctx.fillText("Fecha: " + docData.date, 480, 158);
+
+      ctx.font = "14px sans-serif";
+      ctx.fillText("Cliente / Proveedor: " + docData.party, 52, 188);
+      ctx.fillText("Factura Asociada: " + docData.invoiceRef, 52, 215);
+      if (docData.extraMeta) {
+        ctx.fillText(docData.extraMeta, 52, 236);
+      }
+
+      // Table Header
+      let y = 270;
+      ctx.fillStyle = "#e8efe9";
+      ctx.fillRect(36, y, width - 72, 34);
+      ctx.fillStyle = "#2d4739";
+      ctx.font = "bold 14px sans-serif";
+      ctx.fillText("Descripción / Concepto", 48, y + 22);
+      ctx.fillText("Monto", width - 160, y + 22);
+
+      y += 42;
+      ctx.font = "14px sans-serif";
+      docData.lines.forEach((ln, idx) => {
+        if (idx % 2 === 1) {
+          ctx.fillStyle = "#fbfaf8";
+          ctx.fillRect(36, y - 16, width - 72, lineH);
+        }
+        ctx.fillStyle = "#1f2421";
+        const label = ln.label.length > 56 ? ln.label.slice(0, 53) + "..." : ln.label;
+        ctx.fillText(label, 48, y + 4);
+        ctx.fillText(ln.value, width - 160, y + 4);
+        y += lineH;
+      });
+
+      // Totals Box
+      y += 14;
+      ctx.fillStyle = "#2d4739";
+      ctx.fillRect(36, y, width - 72, 46);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 18px sans-serif";
+      ctx.fillText(docData.totalLabel, 50, y + 29);
+      ctx.fillText(docData.totalValue, width - 185, y + 29);
+
+      // Footer
+      y += 80;
+      ctx.fillStyle = "#646a66";
+      ctx.font = "12px sans-serif";
+      ctx.fillText("Comprobante generado desde el Libro Contable Diciembre 2026 — Elena Cubero.", 36, y);
+      ctx.fillText("Sincronizado con Registros SINPE, Pendientes y Abonos.", 36, y + 18);
+
+      return canvas;
+    }
+
+    function downloadCanvasAsPNG(canvas, filename) {
+      const link = document.createElement("a");
+      link.download = filename;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast("🖼️ Imagen PNG descargada: " + filename);
+    }
+
+    // Pure client-side PDF writer embedding the high-res JPEG image of the invoice/receipt
+    function downloadCanvasAsPDF(canvas, filename) {
+      const imgDataUrl = canvas.toDataURL("image/jpeg", 0.95);
+      const base64 = imgDataUrl.split(",")[1];
+      const binStr = atob(base64);
+      const imgBytes = new Uint8Array(binStr.length);
+      for (let i = 0; i < binStr.length; i++) imgBytes[i] = binStr.charCodeAt(i);
+
+      const pageW = 595.28; // A4 width in pt
+      const margin = 36;
+      const drawW = pageW - margin * 2;
+      const drawH = (canvas.height / canvas.width) * drawW;
+      const pageH = Math.max(841.89, drawH + margin * 2);
+      const yPos = pageH - margin - drawH;
+
+      const enc = new TextEncoder();
+      const chunks = [];
+      const offsets = [0];
+      let byteLen = 0;
+
+      function pushStr(s) {
+        const b = enc.encode(s);
+        chunks.push(b);
+        byteLen += b.length;
+      }
+      function pushBytes(b) {
+        chunks.push(b);
+        byteLen += b.length;
+      }
+
+      pushStr("%PDF-1.4\n");
+      offsets.push(byteLen);
+      pushStr("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+
+      offsets.push(byteLen);
+      pushStr("2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n");
+
+      offsets.push(byteLen);
+      pushStr(`3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW.toFixed(2)} ${pageH.toFixed(2)}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`);
+
+      offsets.push(byteLen);
+      pushStr(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${canvas.width} /Height ${canvas.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imgBytes.length} >>\nstream\n`);
+      pushBytes(imgBytes);
+      pushStr("\nendstream\nendobj\n");
+
+      const contentStream = `q\n${drawW.toFixed(2)} 0 0 ${drawH.toFixed(2)} ${margin.toFixed(2)} ${yPos.toFixed(2)} cm\n/Im0 Do\nQ\n`;
+      offsets.push(byteLen);
+      pushStr(`5 0 obj\n<< /Length ${contentStream.length} >>\nstream\n${contentStream}endstream\nendobj\n`);
+
+      const xrefStart = byteLen;
+      pushStr(`xref\n0 ${offsets.length}\n`);
+      pushStr("0000000000 65535 f \n");
+      for (let i = 1; i < offsets.length; i++) {
+        pushStr(String(offsets[i]).padStart(10, "0") + " 00000 n \n");
+      }
+      pushStr(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`);
+
+      const blob = new Blob(chunks, { type: "application/pdf" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      showToast("📄 Archivo PDF descargado: " + filename);
+    }
+
+    function openAbonoReceiptModal(idx) {
+      const ab = state.abonos[idx];
+      const m = computeMetrics();
+      const clientSaldo = m.clientMap[ab.client] != null ? m.clientMap[ab.client] : 0;
+
+      const docData = {
+        subtitle: "COMPROBANTE / FACTURA DE ABONO DE CLIENTE",
+        docNumber: "AB-" + String(idx + 1).padStart(4, "0"),
+        date: ab.date,
+        party: ab.client,
+        invoiceRef: ab.invoiceRef || "General",
+        extraMeta: "Saldo actual pendiente del cliente: " + fmtCRC(Math.max(0, clientSaldo)),
+        lines: [
+          { label: ab.concept || "Abono registrado a cuenta", value: fmtCRC(ab.amount) },
+          { label: "Saldo pendiente actual tras movimientos", value: fmtCRC(Math.max(0, clientSaldo)) }
+        ],
+        totalLabel: "MONTO ABONADO RECIBIDO",
+        totalValue: fmtCRC(ab.amount)
+      };
+
+      const canvas = renderReceiptCanvas(docData);
+      window._activeDocCanvas = canvas;
+      window._activeDocBaseName = `Recibo_Abono_${ab.client.replace(/\s+/g, "_")}_${ab.date}`;
+
+      openModal(`
+        <div class="modal-head modal-actions-hide">
+          <h3>🧾 Comprobante de Abono — ${esc(ab.client)}</h3>
+          <button class="btn btn-sm btn-outline" onclick="closeModal()">✕</button>
+        </div>
+        <div style="text-align:center; background:#f3f1ed; padding:10px; border-radius:10px; margin-bottom:12px;">
+          <img src="${canvas.toDataURL('image/png')}" style="max-width:100%; border:1px solid #ccc; border-radius:6px;" />
+        </div>
+        <div class="modal-actions-hide" style="display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end;">
+          <button class="btn btn-outline" onclick="printModalDocument()">🖨️ Imprimir</button>
+          <button class="btn btn-accent" onclick="downloadCanvasAsPNG(window._activeDocCanvas, window._activeDocBaseName + '.png')">🖼️ Descargar Imagen PNG</button>
+          <button class="btn btn-primary" onclick="downloadCanvasAsPDF(window._activeDocCanvas, window._activeDocBaseName + '.pdf')">📄 Descargar PDF</button>
+        </div>
+      `);
+    }
+
+    function openSupplierInvoicePreview(invKey, subMode) {
+      const inv = state.invoices[invKey];
+      const m = computeMetrics();
+      const sum = m.invSummary[invKey];
+
+      const docData = subMode === "buy" ? {
+        subtitle: `FACTURA DE COMPRA PROVEEDOR — ${inv.buy.brand.toUpperCase()}`,
+        docNumber: inv.buy.id,
+        date: inv.buy.date,
+        party: `${inv.buy.brand} (Proveedor: ${inv.buy.supplier})`,
+        invoiceRef: `Hoja ${inv.buy.brand} .1`,
+        extraMeta: `Descuento: ${fmtCRC(sum.buyTotalDisc)} | IVA: ${fmtCRC(sum.buyIva)}`,
+        lines: inv.buy.items.map(it => ({
+          label: `[${it.code}] ${it.name} (x${it.qty})`,
+          value: fmtCRC((Number(it.qty) || 0) * (Number(it.rate) || 0))
+        })),
+        totalLabel: "TOTAL A PAGAR PROVEEDOR",
+        totalValue: fmtCRC(sum.buyTotalPagar)
+      } : {
+        subtitle: `DETALLE DE VENTAS Y ABONOS (.2) — ${inv.buy.brand.toUpperCase()}`,
+        docNumber: inv.buy.id + "-V",
+        date: inv.buy.date,
+        party: `Clientes / Inventario ${inv.buy.brand}`,
+        invoiceRef: `Factura #${inv.buy.id}`,
+        extraMeta: `Abonos recibidos: ${fmtCRC(sum.sellAbonos)} | Saldo por cobrar: ${fmtCRC(sum.sellSaldo)}`,
+        lines: inv.sell.map(it => ({
+          label: `[${it.code}] ${it.name} (${it.client || 'Disponible'})`,
+          value: fmtCRC(it.rate)
+        })),
+        totalLabel: "TOTAL VENTA FACTURADA",
+        totalValue: fmtCRC(sum.sellTotal)
+      };
+
+      const canvas = renderReceiptCanvas(docData);
+      window._activeDocCanvas = canvas;
+      window._activeDocBaseName = `Factura_${inv.buy.brand}_${inv.buy.id}_${subMode}`;
+
+      openModal(`
+        <div class="modal-head modal-actions-hide">
+          <h3>📄 Vista Previa de Factura — ${esc(inv.buy.brand)} #${esc(inv.buy.id)}</h3>
+          <button class="btn btn-sm btn-outline" onclick="closeModal()">✕</button>
+        </div>
+        <div style="text-align:center; background:#f3f1ed; padding:10px; border-radius:10px; margin-bottom:12px;">
+          <img src="${canvas.toDataURL('image/png')}" style="max-width:100%; border:1px solid #ccc; border-radius:6px;" />
+        </div>
+        <div class="modal-actions-hide" style="display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end;">
+          <button class="btn btn-outline" onclick="printModalDocument()">🖨️ Imprimir</button>
+          <button class="btn btn-accent" onclick="downloadCanvasAsPNG(window._activeDocCanvas, window._activeDocBaseName + '.png')">🖼️ Descargar Imagen PNG</button>
+          <button class="btn btn-primary" onclick="downloadCanvasAsPDF(window._activeDocCanvas, window._activeDocBaseName + '.pdf')">📄 Descargar PDF</button>
+        </div>
+      `);
+    }
+
+    // =========================================================================
+    // 16. PRINT CENTER, CLOUD SYNC MODAL, BACKUP & RESET
+    // =========================================================================
+    function printSection(label) {
+      document.body.classList.remove("printing-modal");
+      window.print();
+    }
+
+    function printModalDocument() {
+      document.body.classList.add("printing-modal");
+      window.print();
+      setTimeout(() => document.body.classList.remove("printing-modal"), 500);
+    }
+
+    function openPrintCenter() {
+      openModal(`
+        <div class="modal-head">
+          <h3>🖨️ Centro de Impresión y Generación de Facturas</h3>
+          <button class="btn btn-sm btn-outline" onclick="closeModal()">✕</button>
+        </div>
+        <p style="font-size:0.85rem; color:var(--text-muted);">Selecciona cualquier módulo o factura para imprimir o descargar como Imagen PNG / PDF:</p>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:8px;">
+          <button class="btn btn-outline" onclick="closeModal(); switchTab('resumen'); setTimeout(()=>window.print(), 200)">🏠 Imprimir Resumen General</button>
+          <button class="btn btn-outline" onclick="closeModal(); switchTab('estados'); setTimeout(()=>window.print(), 200)">📊 Imprimir Estado de Cuenta</button>
+          <button class="btn btn-outline" onclick="closeModal(); switchTab('rendimientos'); setTimeout(()=>window.print(), 200)">📈 Imprimir Rendimientos</button>
+          <button class="btn btn-outline" onclick="closeModal(); switchTab('pendientes'); setTimeout(()=>window.print(), 200)">📋 Imprimir Pendientes (CxC)</button>
+          <button class="btn btn-accent" onclick="openSupplierInvoicePreview('ALF', 'buy')">📄 Factura Alfaparf (PDF/PNG)</button>
+          <button class="btn btn-accent" onclick="openSupplierInvoicePreview('JCV', 'buy')">📄 Factura JCV (PDF/PNG)</button>
+          <button class="btn btn-accent" onclick="openSupplierInvoicePreview('PECOSA', 'buy')">📄 Factura PECOSA (PDF/PNG)</button>
+          ${state.abonos.length ? `<button class="btn btn-primary" onclick="openAbonoReceiptModal(0)">🧾 Último Recibo de Abono</button>` : ""}
+        </div>
+      `);
+    }
+
+    function openCloudModal() {
+      const cfg = getCloudConfig() || { url: "", token: "" };
+      const shareUrl = location.origin + location.pathname + "#state=" + btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+      openModal(`
+        <div class="modal-head">
+          <h3>☁️ Sincronización entre Dispositivos y GitHub Pages</h3>
+          <button class="btn btn-sm btn-outline" onclick="closeModal()">✕</button>
+        </div>
+        <p style="font-size:0.84rem; color:var(--text-muted); margin-top:0;">
+          1. Para sincronizar automáticamente en vivo entre celular, tableta y PC, pega la URL JSON de tu base en la nube (por ejemplo Firebase Realtime Database <code>https://tu-proyecto.firebaseio.com/cabello.json</code>).<br>
+          2. También puedes copiar un enlace instantáneo con todos tus datos actuales para abrirlo en otro dispositivo.
+        </p>
+        <div class="inline-form" style="grid-template-columns:1fr;">
+          <div class="field">
+            <label>URL Endpoint Nube (JSON PUT/GET)</label>
+            <input type="text" id="cloudUrlInput" value="${esc(cfg.url)}" placeholder="https://tu-proyecto-default-rtdb.firebaseio.com/cabello.json">
+          </div>
+          <div class="field">
+            <label>Token / Secreto (Opcional)</label>
+            <input type="text" id="cloudTokenInput" value="${esc(cfg.token || '')}" placeholder="Opcional">
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="saveCloudConfig()">💾 Guardar y Sincronizar Ahora</button>
+            <button class="btn btn-outline" onclick="pullFromCloud(false)">⬇️ Descargar Último de Nube</button>
+          </div>
+        </div>
+        <div class="field" style="margin-top:10px;">
+          <label>Enlace Directo con Datos (para abrir en otro dispositivo sin configurar nube)</label>
+          <div style="display:flex; gap:6px;">
+            <input type="text" readonly value="${esc(shareUrl)}" id="shareLinkBox">
+            <button class="btn btn-accent" onclick="copyShareLink()">Copiar</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveCloudConfig() {
+      const url = document.getElementById("cloudUrlInput").value.trim();
+      const token = document.getElementById("cloudTokenInput").value.trim();
+      localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify({ url, token }));
+      startCloudPolling();
+      saveAllData(true);
+      closeModal();
+    }
+
+    function copyShareLink() {
+      const el = document.getElementById("shareLinkBox");
+      el.select();
+      document.execCommand("copy");
+      showToast("🔗 Enlace copiado al portapapeles");
+    }
+
+    function exportBackupJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Respaldo_Contabilidad_Cabello_Dic2026.json";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 3000);
+      showToast("📤 Respaldo JSON descargado");
+    }
+
+    function importBackupJSON(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!parsed || !parsed.catalogs) return showToast("⚠️ Archivo de respaldo inválido");
+          state = parsed;
+          saveAllData(true);
+          renderCurrentView();
+          closeModal();
+        } catch (e) {
+          showToast("⚠️ Error leyendo JSON");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function openResetModal() {
+      const hasSnapshot = !!localStorage.getItem(BACKUP_SNAPSHOT_KEY);
+      openModal(`
+        <div class="modal-head">
+          <h3>↺ Opciones de Reinicio y Restauración</h3>
+          <button class="btn btn-sm btn-outline" onclick="closeModal()">✕</button>
+        </div>
+        <p style="font-size:0.85rem; color:var(--text-muted);">
+          Antes de cualquier reinicio se guarda una copia automática de seguridad para que puedas deshacer si lo necesitas.
+        </p>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <button class="btn btn-primary" onclick="executeReset('excel')">
+            📊 Restaurar Datos Originales del Excel (Diciembre 2026 Actualizado)
+          </button>
+          <button class="btn btn-danger" onclick="executeReset('clean')">
+            🧹 Limpiar Movimientos del Mes (Conservar Cuentas y Catálogos)
+          </button>
+          ${hasSnapshot ? `
+            <button class="btn btn-accent" onclick="undoLastReset()">
+              ↩️ Deshacer Último Reinicio (Recuperar Copia Previa)
+            </button>
+          ` : ""}
+          <div style="border-top:1px solid var(--border); padding-top:10px; margin-top:4px;">
+            <label style="font-size:0.8rem; font-weight:700; display:block; margin-bottom:4px;">Importar archivo de respaldo (.json):</label>
+            <input type="file" accept=".json" onchange="importBackupJSON(this.files[0])">
+          </div>
+        </div>
+      `);
+    }
+
+    function executeReset(mode) {
+      try {
+        localStorage.setItem(BACKUP_SNAPSHOT_KEY, JSON.stringify(state));
+      } catch (e) {}
+
+      if (mode === "excel") {
+        state = clone(INITIAL_EXCEL_DATA);
+      } else {
+        const fresh = clone(INITIAL_EXCEL_DATA);
+        fresh.sinpe = [{ date: "2026-12-01", amount: 0, receipt: "Apertura Mes", client: "Mes contable", note: "Apertura" }];
+        fresh.ingresos = [{ date: "2026-12-01", amount: 0, invPct: state.defaultInvPct, invCash: 0, note: "Apertura" }];
+        fresh.pendientes = [];
+        fresh.inversion = [{ date: "2026-12-01", sinpe: 0, cash: 0, concept: "Apertura", note: "Apertura" }];
+        fresh.ganancias = [{ date: "2026-12-01", sinpe: 0, cash: 0, concept: "Apertura", note: "Apertura" }];
+        fresh.abonos = [];
+        state = fresh;
+      }
+      saveAllData(true);
+      renderCurrentView();
+      closeModal();
+    }
+
+    function undoLastReset() {
+      try {
+        const snap = localStorage.getItem(BACKUP_SNAPSHOT_KEY);
+        if (snap) {
+          state = JSON.parse(snap);
+          saveAllData(true);
+          renderCurrentView();
+          closeModal();
+          showToast("↩️ Estado anterior restaurado");
+        }
+      } catch (e) {}
+    }
+
+    function openModal(html) {
+      document.getElementById("appModalContent").innerHTML = html;
+      document.getElementById("appModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("appModal").classList.remove("open");
+      document.body.classList.remove("printing-modal");
+    }
+
+    // Keyboard shortcut Ctrl+S / Cmd+S
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
+        e.preventDefault();
+        saveAllData(true);
+      }
+    });
+
+    // Boot Immediately
+    loadInitialStateSync();
+    renderCurrentView();
+    hydrateFromAsyncStores();
+    startCloudPolling();
+  </script>
+</body>
+</html>
